@@ -1,0 +1,4856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMA Inter Audit MCQ Quiz</title>
+  <style>
+    :root{
+      --bg:#f6f7fb;
+      --card:#ffffff;
+      --text:#172033;
+      --muted:#68718a;
+      --line:#e6e9f2;
+      --primary:#3457ff;
+      --primary-dark:#233bd1;
+      --good:#0f8a45;
+      --bad:#d93025;
+      --soft-good:#e9f8ef;
+      --soft-bad:#fff0ee;
+      --soft-blue:#eef2ff;
+      --shadow:0 16px 45px rgba(23,32,51,.10);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left, #dde6ff 0, transparent 32rem),
+        radial-gradient(circle at bottom right, #dff7ee 0, transparent 34rem),
+        var(--bg);
+    }
+    .app{
+      width:min(1050px, 94vw);
+      margin:0 auto;
+      padding:26px 0 50px;
+    }
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      margin-bottom:18px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width:0;
+    }
+    .logo{
+      width:46px;
+      height:46px;
+      border-radius:16px;
+      display:grid;
+      place-items:center;
+      background:var(--primary);
+      color:white;
+      box-shadow:0 12px 25px rgba(52,87,255,.30);
+      font-weight:900;
+      letter-spacing:.5px;
+    }
+    h1{
+      font-size:clamp(1.35rem, 2.4vw, 2rem);
+      margin:0;
+      line-height:1.05;
+    }
+    .subtitle{
+      color:var(--muted);
+      font-size:.92rem;
+      margin-top:4px;
+    }
+    .card{
+      background:rgba(255,255,255,.88);
+      backdrop-filter:blur(14px);
+      border:1px solid rgba(255,255,255,.72);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:clamp(18px, 3vw, 30px);
+    }
+    .grid{
+      display:grid;
+      grid-template-columns:1.15fr .85fr;
+      gap:20px;
+    }
+    .hero{
+      min-height:360px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+    }
+    .hero h2{
+      margin:0 0 10px;
+      font-size:clamp(1.5rem, 3vw, 2.45rem);
+      line-height:1.06;
+      letter-spacing:-.03em;
+    }
+    .hero p{
+      margin:0;
+      color:var(--muted);
+      font-size:1.02rem;
+      line-height:1.7;
+    }
+    .pill-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:20px;
+    }
+    .pill{
+      padding:9px 12px;
+      background:var(--soft-blue);
+      border:1px solid #dfe5ff;
+      border-radius:999px;
+      font-weight:700;
+      color:#283c9e;
+      font-size:.9rem;
+    }
+    label{
+      display:block;
+      color:#3c4459;
+      font-weight:800;
+      font-size:.9rem;
+      margin:0 0 8px;
+    }
+    input[type="number"]{
+      width:100%;
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius:14px;
+      padding:13px 14px;
+      font-size:1rem;
+      outline:none;
+      transition:.18s ease;
+    }
+    input[type="number"]:focus{
+      border-color:var(--primary);
+      box-shadow:0 0 0 4px rgba(52,87,255,.12);
+    }
+    .range{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+    }
+    .settings{
+      display:grid;
+      gap:16px;
+    }
+    .checkline{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      padding:13px 14px;
+      border:1px solid var(--line);
+      border-radius:16px;
+      background:#fff;
+      cursor:pointer;
+      user-select:none;
+    }
+    .checkline input{
+      margin-top:3px;
+      transform:scale(1.15);
+    }
+    .checkline b{display:block}
+    .checkline span{
+      display:block;
+      color:var(--muted);
+      font-size:.86rem;
+      margin-top:2px;
+      line-height:1.35;
+    }
+    .btnrow{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:16px;
+    }
+    button{
+      border:0;
+      border-radius:15px;
+      padding:12px 16px;
+      font-weight:900;
+      font-size:.96rem;
+      cursor:pointer;
+      transition:transform .08s ease, filter .18s ease, background .18s ease, border .18s ease;
+    }
+    button:active{transform:scale(.98)}
+    .btn-primary{
+      background:var(--primary);
+      color:#fff;
+      box-shadow:0 10px 24px rgba(52,87,255,.26);
+    }
+    .btn-primary:hover{background:var(--primary-dark)}
+    .btn-ghost{
+      background:#fff;
+      border:1px solid var(--line);
+      color:var(--text);
+    }
+    .btn-danger{
+      background:#fff0ee;
+      border:1px solid #ffd8d4;
+      color:var(--bad);
+    }
+    .btn-good{
+      background:var(--soft-good);
+      border:1px solid #bfebcf;
+      color:var(--good);
+    }
+    .hide{display:none !important}
+    .quiz-head{
+      display:grid;
+      grid-template-columns:1fr auto;
+      gap:12px;
+      align-items:center;
+      margin-bottom:18px;
+    }
+    .stats{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+    .stat{
+      padding:9px 12px;
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:999px;
+      font-size:.9rem;
+      font-weight:850;
+      color:#31394d;
+    }
+    .progress-wrap{
+      height:12px;
+      background:#e9edf8;
+      border-radius:999px;
+      overflow:hidden;
+      margin:12px 0 20px;
+    }
+    .progress{
+      height:100%;
+      width:0%;
+      background:linear-gradient(90deg, var(--primary), #6c8cff);
+      border-radius:999px;
+      transition:width .25s ease;
+    }
+    .question-no{
+      color:var(--primary);
+      font-weight:1000;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      font-size:.82rem;
+      margin-bottom:10px;
+    }
+    .question{
+      font-size:clamp(1.14rem, 2.2vw, 1.65rem);
+      line-height:1.45;
+      font-weight:900;
+      margin:0 0 18px;
+      letter-spacing:-.01em;
+    }
+    .options{
+      display:grid;
+      gap:12px;
+      margin-top:14px;
+    }
+    .option{
+      width:100%;
+      display:grid;
+      grid-template-columns:auto 1fr;
+      gap:12px;
+      align-items:start;
+      text-align:left;
+      background:#fff;
+      border:1.5px solid var(--line);
+      padding:15px;
+      border-radius:17px;
+      color:var(--text);
+      box-shadow:none;
+    }
+    .option:hover{
+      border-color:#c6d0ff;
+      background:#fbfcff;
+    }
+    .option .letter{
+      display:grid;
+      place-items:center;
+      min-width:34px;
+      height:34px;
+      padding:0 8px;
+      border-radius:11px;
+      background:#eef2ff;
+      color:#2841cc;
+      font-weight:1000;
+    }
+    .option.correct{
+      border-color:#80d69d;
+      background:var(--soft-good);
+    }
+    .option.correct .letter{
+      background:#d5f4df;
+      color:var(--good);
+    }
+    .option.wrong{
+      border-color:#ff9f95;
+      background:var(--soft-bad);
+    }
+    .option.wrong .letter{
+      background:#ffdcd8;
+      color:var(--bad);
+    }
+    .option.disabled{
+      cursor:not-allowed;
+    }
+    .feedback{
+      margin-top:15px;
+      padding:14px 15px;
+      border-radius:16px;
+      font-weight:800;
+      line-height:1.5;
+      background:#fff;
+      border:1px solid var(--line);
+    }
+    .feedback.good{
+      background:var(--soft-good);
+      border-color:#bfebcf;
+      color:#0d7139;
+    }
+    .feedback.bad{
+      background:var(--soft-bad);
+      border-color:#ffd8d4;
+      color:#a4261d;
+    }
+    .keyboard-tip{
+      color:var(--muted);
+      font-size:.86rem;
+      margin-top:12px;
+    }
+    .result-title{
+      font-size:clamp(1.6rem, 4vw, 2.6rem);
+      margin:0 0 8px;
+      letter-spacing:-.04em;
+    }
+    .result-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:12px;
+      margin:18px 0;
+    }
+    .result-box{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:18px;
+    }
+    .result-box .big{
+      font-size:2rem;
+      font-weight:1000;
+      margin-bottom:4px;
+    }
+    .result-box .small{
+      color:var(--muted);
+      font-weight:800;
+    }
+    .review-list{
+      display:grid;
+      gap:14px;
+      margin-top:18px;
+    }
+    .review-card{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:16px;
+    }
+    .review-top{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:8px;
+      color:var(--muted);
+      font-size:.87rem;
+      font-weight:900;
+    }
+    .review-q{
+      font-weight:900;
+      line-height:1.45;
+      margin-bottom:12px;
+    }
+    .mini-options{
+      display:grid;
+      gap:8px;
+    }
+    .mini-option{
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px solid var(--line);
+      background:#fafbff;
+      line-height:1.35;
+      font-size:.93rem;
+    }
+    .mini-option.correct{background:var(--soft-good); border-color:#bfebcf}
+    .mini-option.wrong{background:var(--soft-bad); border-color:#ffd8d4}
+    .empty{
+      padding:26px;
+      text-align:center;
+      background:#fff;
+      border:1px dashed #cfd6e8;
+      border-radius:18px;
+      color:var(--muted);
+      font-weight:800;
+      line-height:1.5;
+    }
+    .footer-note{
+      margin-top:16px;
+      color:var(--muted);
+      font-size:.88rem;
+      line-height:1.5;
+    }
+    @media (max-width: 780px){
+      .topbar{align-items:flex-start}
+      .grid{grid-template-columns:1fr}
+      .quiz-head{grid-template-columns:1fr}
+      .result-grid{grid-template-columns:1fr}
+      .range{grid-template-columns:1fr 1fr}
+      .question{font-size:1.15rem}
+      .option{padding:13px}
+    }
+    @media (max-width: 460px){
+      .btnrow button{width:100%}
+      .range{grid-template-columns:1fr}
+      .topbar{flex-direction:column}
+      .stats .stat{width:100%}
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo">MCQ</div>
+        <div>
+          <h1>CMA Inter Audit Quiz</h1>
+          <div class="subtitle">Beep sound + mistake review + offline practice</div>
+        </div>
+      </div>
+      <button class="btn-ghost" id="openReviewBtn">Mistake Review</button>
+    </div>
+
+    <section id="startView" class="grid">
+      <div class="card hero">
+        <div>
+          <h2>Practice fast. Fix mistakes faster.</h2>
+          <p>
+            Choose a question range, answer MCQs, hear instant beep feedback,
+            then revise only the wrong answers in the mistake review section.
+          </p>
+          <div class="pill-row">
+            <span class="pill">164 MCQs</span>
+            <span class="pill">Local save</span>
+            <span class="pill">Keyboard A/B/C/D</span>
+            <span class="pill">Retry mistakes</span>
+          </div>
+        </div>
+        <div class="footer-note">
+          Tip: For exam revision, do 1–50, then 51–100, then 101–164. Review mistakes before sleeping.
+        </div>
+      </div>
+
+      <div class="card settings">
+        <div class="range">
+          <div>
+            <label for="fromQ">From question</label>
+            <input id="fromQ" type="number" min="1" max="164" value="1" />
+          </div>
+          <div>
+            <label for="toQ">To question</label>
+            <input id="toQ" type="number" min="1" max="164" value="164" />
+          </div>
+        </div>
+
+        <label class="checkline">
+          <input id="shuffleQ" type="checkbox" checked />
+          <span>
+            <b>Shuffle questions</b>
+            <span>Best for active recall. Turn off for PDF order.</span>
+          </span>
+        </label>
+
+        <label class="checkline">
+          <input id="soundToggle" type="checkbox" checked />
+          <span>
+            <b>Beep sound</b>
+            <span>High beep = correct. Low beep = mistake.</span>
+          </span>
+        </label>
+
+        <div class="btnrow">
+          <button class="btn-primary" id="startBtn">Start Quiz</button>
+          <button class="btn-good" id="retryMistakesBtn">Retry Mistakes</button>
+          <button class="btn-danger" id="clearMistakesBtn">Clear Mistakes</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="quizView" class="card hide">
+      <div class="quiz-head">
+        <div class="stats">
+          <span class="stat" id="progressText">Q 1 / 164</span>
+          <span class="stat" id="scoreText">Score: 0</span>
+          <span class="stat" id="wrongText">Mistakes: 0</span>
+        </div>
+        <div class="btnrow" style="margin-top:0">
+          <button class="btn-ghost" id="homeBtn">Home</button>
+          <button class="btn-ghost" id="restartBtn">Restart</button>
+        </div>
+      </div>
+
+      <div class="progress-wrap"><div class="progress" id="progressBar"></div></div>
+      <div class="question-no" id="questionNo">Question 1</div>
+      <h2 class="question" id="questionText"></h2>
+      <div class="options" id="optionsBox"></div>
+      <div class="feedback hide" id="feedbackBox"></div>
+      <div class="btnrow">
+        <button class="btn-primary hide" id="nextBtn">Next Question</button>
+        <button class="btn-good hide" id="finishBtn">Finish Quiz</button>
+      </div>
+      <div class="keyboard-tip">Keyboard shortcut: press A, B, C, D, E or G to answer. Press Enter for next.</div>
+    </section>
+
+    <section id="resultView" class="card hide">
+      <h2 class="result-title" id="resultTitle">Quiz completed</h2>
+      <p class="subtitle" id="resultLine"></p>
+      <div class="result-grid">
+        <div class="result-box"><div class="big" id="finalScore">0</div><div class="small">Correct</div></div>
+        <div class="result-box"><div class="big" id="finalWrong">0</div><div class="small">Mistakes</div></div>
+        <div class="result-box"><div class="big" id="finalPercent">0%</div><div class="small">Accuracy</div></div>
+      </div>
+      <div class="btnrow">
+        <button class="btn-primary" id="resultRestartBtn">Practice Again</button>
+        <button class="btn-good" id="resultReviewBtn">Review Mistakes</button>
+        <button class="btn-ghost" id="resultHomeBtn">Home</button>
+      </div>
+    </section>
+
+    <section id="reviewView" class="card hide">
+      <h2 class="result-title">Mistake Review</h2>
+      <p class="subtitle" id="reviewSubtitle">Your wrong answers are saved here on this browser.</p>
+      <div class="btnrow">
+        <button class="btn-primary" id="reviewRetryBtn">Retry These Mistakes</button>
+        <button class="btn-danger" id="reviewClearBtn">Clear Mistakes</button>
+        <button class="btn-ghost" id="reviewHomeBtn">Home</button>
+      </div>
+      <div class="review-list" id="reviewList"></div>
+    </section>
+  </main>
+
+  <script id="questions-data" type="application/json">[
+  {
+    "id": 1,
+    "question": "The first Auditor of a Company shall be appointed by the Board of Directors within",
+    "options": [
+      {
+        "key": "A",
+        "text": "30 days from the date of registration"
+      },
+      {
+        "key": "B",
+        "text": "90 days from the date of registration"
+      },
+      {
+        "key": "C",
+        "text": "30 days from the date of first AGM"
+      },
+      {
+        "key": "D",
+        "text": "1 year from the date of registration"
+      }
+    ],
+    "answer": "A",
+    "answerText": "30 days from the date of registration"
+  },
+  {
+    "id": 2,
+    "question": "Authorization for Government Audit.",
+    "options": [
+      {
+        "key": "A",
+        "text": "BOD"
+      },
+      {
+        "key": "B",
+        "text": "Audit committee"
+      },
+      {
+        "key": "C",
+        "text": "CAG"
+      },
+      {
+        "key": "D",
+        "text": "None of the above"
+      }
+    ],
+    "answer": "C",
+    "answerText": "CAG"
+  },
+  {
+    "id": 3,
+    "question": "Maximum term of Individual Auditor",
+    "options": [
+      {
+        "key": "A",
+        "text": "1 term of 5 years"
+      },
+      {
+        "key": "B",
+        "text": "2 term of 5 years"
+      },
+      {
+        "key": "C",
+        "text": "3 term of 5 years"
+      },
+      {
+        "key": "D",
+        "text": "None of the above"
+      }
+    ],
+    "answer": "A",
+    "answerText": "1 term of 5 years"
+  },
+  {
+    "id": 4,
+    "question": "In case of a company other than a Government Company, any casual vacancy in the post of auditor is to be filled by the",
+    "options": [
+      {
+        "key": "A",
+        "text": "Board of Directors"
+      },
+      {
+        "key": "B",
+        "text": "Managing Director"
+      },
+      {
+        "key": "C",
+        "text": "Comptroller and Auditor General (CAG)"
+      },
+      {
+        "key": "D",
+        "text": "Shareholders"
+      }
+    ],
+    "answer": "A",
+    "answerText": "Board of Directors"
+  },
+  {
+    "id": 5,
+    "question": "An Audit Committee should have a minimum of ____________ number of directors.",
+    "options": [
+      {
+        "key": "A",
+        "text": "4"
+      },
+      {
+        "key": "B",
+        "text": "3"
+      },
+      {
+        "key": "C",
+        "text": "5"
+      },
+      {
+        "key": "D",
+        "text": "6"
+      }
+    ],
+    "answer": "B",
+    "answerText": "3"
+  },
+  {
+    "id": 6,
+    "question": "Unpaid dividend standing at the credit of Unpaid Dividend A/C should be transferred to Investor Education and Protection Fund after _______ years of its remaining unpaid.",
+    "options": [
+      {
+        "key": "A",
+        "text": "six"
+      },
+      {
+        "key": "B",
+        "text": "eight"
+      },
+      {
+        "key": "C",
+        "text": "seven"
+      },
+      {
+        "key": "D",
+        "text": "five"
+      }
+    ],
+    "answer": "C",
+    "answerText": "seven"
+  },
+  {
+    "id": 7,
+    "question": "Appointment of auditor for government company is done by",
+    "options": [
+      {
+        "key": "A",
+        "text": "BOD"
+      },
+      {
+        "key": "B",
+        "text": "Audit committee"
+      },
+      {
+        "key": "C",
+        "text": "Managing Director"
+      },
+      {
+        "key": "D",
+        "text": "CAG"
+      }
+    ],
+    "answer": "D",
+    "answerText": "CAG"
+  },
+  {
+    "id": 8,
+    "question": "Statutory Auditor is appointed by the shareholder in the",
+    "options": [
+      {
+        "key": "A",
+        "text": "General Meeting"
+      },
+      {
+        "key": "B",
+        "text": "Statutory Meeting"
+      },
+      {
+        "key": "C",
+        "text": "EGM"
+      },
+      {
+        "key": "D",
+        "text": "Board Meeting"
+      }
+    ],
+    "answer": "A",
+    "answerText": "General Meeting"
+  },
+  {
+    "id": 9,
+    "question": "Statutory Auditor can be removed by the",
+    "options": [
+      {
+        "key": "A",
+        "text": "Shareholders"
+      },
+      {
+        "key": "B",
+        "text": "Audit committee"
+      },
+      {
+        "key": "C",
+        "text": "BOD"
+      },
+      {
+        "key": "D",
+        "text": "None of the above"
+      }
+    ],
+    "answer": "C",
+    "answerText": "BOD"
+  },
+  {
+    "id": 10,
+    "question": "An individual auditor who has completed his term shall not be eligible for reappointment as auditor in the same company for",
+    "options": [
+      {
+        "key": "A",
+        "text": "Next 3 Years"
+      },
+      {
+        "key": "B",
+        "text": "Next 5 Years"
+      },
+      {
+        "key": "C",
+        "text": "Next 7 Years"
+      },
+      {
+        "key": "D",
+        "text": "Next 8 Years"
+      }
+    ],
+    "answer": "B",
+    "answerText": "Next 5 Years"
+  },
+  {
+    "id": 11,
+    "question": "Section 146 of the Companies Act, 2013 deals with",
+    "options": [
+      {
+        "key": "A",
+        "text": "Auditor not to render certain services"
+      },
+      {
+        "key": "B",
+        "text": "Auditor to sign Audit Reports"
+      },
+      {
+        "key": "C",
+        "text": "Auditor to attend general meeting"
+      },
+      {
+        "key": "D",
+        "text": "Punishment for contravention"
+      }
+    ],
+    "answer": "C",
+    "answerText": "Auditor to attend general meeting"
+  },
+  {
+    "id": 12,
+    "question": "Remuneration of Auditors is covered under the following section of Companies Act, 2013:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Section 142"
+      },
+      {
+        "key": "B",
+        "text": "Section 148"
+      },
+      {
+        "key": "C",
+        "text": "Section 139"
+      },
+      {
+        "key": "D",
+        "text": "Section 143"
+      }
+    ],
+    "answer": "A",
+    "answerText": "Section 142"
+  },
+  {
+    "id": 13,
+    "question": "Any fraud to involve an amount of ___________________ is to be reported to the Central government.",
+    "options": [
+      {
+        "key": "A",
+        "text": "5 crore or above"
+      },
+      {
+        "key": "B",
+        "text": "100 crore or above"
+      },
+      {
+        "key": "C",
+        "text": "1 crore or above"
+      },
+      {
+        "key": "D",
+        "text": "10 crore or above"
+      }
+    ],
+    "answer": "C",
+    "answerText": "1 crore or above"
+  },
+  {
+    "id": 14,
+    "question": "Auditor not to render certain services under section _______________.",
+    "options": [
+      {
+        "key": "A",
+        "text": "139"
+      },
+      {
+        "key": "B",
+        "text": "144"
+      },
+      {
+        "key": "C",
+        "text": "142"
+      },
+      {
+        "key": "D",
+        "text": "145"
+      }
+    ],
+    "answer": "B",
+    "answerText": "144"
+  },
+  {
+    "id": 15,
+    "question": "Any casual vacancy in a government company is filed by CAG within _____ days.",
+    "options": [
+      {
+        "key": "A",
+        "text": "15 days"
+      },
+      {
+        "key": "B",
+        "text": "30 days"
+      },
+      {
+        "key": "C",
+        "text": "45 days"
+      },
+      {
+        "key": "D",
+        "text": "60 days"
+      }
+    ],
+    "answer": "B",
+    "answerText": "30 days"
+  },
+  {
+    "id": 16,
+    "question": "The company shall inform the auditor concerned of his or its appointment, and also file a notice of such appointment with the Registrar within fifteen days of the meeting in which the auditor is appointed in Form __________.",
+    "options": [
+      {
+        "key": "A",
+        "text": "ADT-1"
+      },
+      {
+        "key": "B",
+        "text": "ADT-2"
+      },
+      {
+        "key": "C",
+        "text": "ADT-3"
+      },
+      {
+        "key": "D",
+        "text": "None of these"
+      }
+    ],
+    "answer": "A",
+    "answerText": "ADT-1"
+  },
+  {
+    "id": 17,
+    "question": "A Cost Auditor submits his report to",
+    "options": [
+      {
+        "key": "A",
+        "text": "Board of Directors"
+      },
+      {
+        "key": "B",
+        "text": "Government"
+      },
+      {
+        "key": "C",
+        "text": "Shareholders"
+      },
+      {
+        "key": "D",
+        "text": "Statutory Auditor"
+      }
+    ],
+    "answer": "A",
+    "answerText": "Board of Directors"
+  },
+  {
+    "id": 18,
+    "question": "Form for maintenance of Cost Records by the Company is ……………",
+    "options": [
+      {
+        "key": "A",
+        "text": "CRA-1"
+      },
+      {
+        "key": "B",
+        "text": "CRA-2"
+      },
+      {
+        "key": "C",
+        "text": "CRA-3"
+      },
+      {
+        "key": "D",
+        "text": "CRA-4"
+      }
+    ],
+    "answer": "A",
+    "answerText": "CRA-1"
+  },
+  {
+    "id": 19,
+    "question": "Cost Audit can be done by the-",
+    "options": [
+      {
+        "key": "A",
+        "text": "Employee of the organization"
+      },
+      {
+        "key": "B",
+        "text": "Cost Auditor"
+      },
+      {
+        "key": "C",
+        "text": "Secretarial Auditor"
+      },
+      {
+        "key": "D",
+        "text": "None of the above"
+      }
+    ],
+    "answer": "B",
+    "answerText": "Cost Auditor"
+  },
+  {
+    "id": 20,
+    "question": "Secretarial Audit can be done by-",
+    "options": [
+      {
+        "key": "A",
+        "text": "Employee of the organization"
+      },
+      {
+        "key": "B",
+        "text": "Cost Auditor"
+      },
+      {
+        "key": "C",
+        "text": "Secretarial Auditor"
+      },
+      {
+        "key": "D",
+        "text": "None of the above"
+      }
+    ],
+    "answer": "C",
+    "answerText": "Secretarial Auditor"
+  },
+  {
+    "id": 21,
+    "question": "Cost Audit Report is submitted to Board of Directors in Form No.",
+    "options": [
+      {
+        "key": "A",
+        "text": "CRA-1"
+      },
+      {
+        "key": "B",
+        "text": "CRA-2"
+      },
+      {
+        "key": "C",
+        "text": "CRA-3"
+      },
+      {
+        "key": "D",
+        "text": "CRA-4"
+      }
+    ],
+    "answer": "C",
+    "answerText": "CRA-3"
+  },
+  {
+    "id": 22,
+    "question": "Cost Auditor is appointed by",
+    "options": [
+      {
+        "key": "A",
+        "text": "Audit Committee"
+      },
+      {
+        "key": "B",
+        "text": "Board of Directors"
+      },
+      {
+        "key": "C",
+        "text": "Board of Directors on recommendation from Audit Committee"
+      },
+      {
+        "key": "D",
+        "text": "None of the above"
+      }
+    ],
+    "answer": "C",
+    "answerText": "Board of Directors on recommendation from Audit Committee"
+  },
+  {
+    "id": 23,
+    "question": "Secretarial Audit is covered under Section ____________ of Companies Act, 2013.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Section 204"
+      },
+      {
+        "key": "B",
+        "text": "Section 148"
+      },
+      {
+        "key": "C",
+        "text": "Section 139"
+      },
+      {
+        "key": "D",
+        "text": "None of the above"
+      }
+    ],
+    "answer": "A",
+    "answerText": "Section 204"
+  },
+  {
+    "id": 24,
+    "question": "Secretarial Audit is applicable to the public sector company having the turnover of-",
+    "options": [
+      {
+        "key": "A",
+        "text": "100 crores"
+      },
+      {
+        "key": "B",
+        "text": "200 crores"
+      },
+      {
+        "key": "C",
+        "text": "250 crores"
+      },
+      {
+        "key": "D",
+        "text": "300 crores"
+      }
+    ],
+    "answer": "C",
+    "answerText": "250 crores"
+  },
+  {
+    "id": 25,
+    "question": "Form for Secretarial Audit Report is-",
+    "options": [
+      {
+        "key": "A",
+        "text": "MR-2"
+      },
+      {
+        "key": "B",
+        "text": "MR-3"
+      },
+      {
+        "key": "C",
+        "text": "MR-4"
+      },
+      {
+        "key": "D",
+        "text": "MR-5"
+      }
+    ],
+    "answer": "B",
+    "answerText": "MR-3"
+  },
+  {
+    "id": 26,
+    "question": "Secretarial Audit is applicable to the Public Company having the paid-up share capital of Rs. _________________.",
+    "options": [
+      {
+        "key": "A",
+        "text": "50 crores"
+      },
+      {
+        "key": "B",
+        "text": "75 crores"
+      },
+      {
+        "key": "C",
+        "text": "100 crores"
+      },
+      {
+        "key": "D",
+        "text": "200 crores"
+      }
+    ],
+    "answer": "A",
+    "answerText": "50 crores"
+  },
+  {
+    "id": 27,
+    "question": "Dividend cannot be paid out of",
+    "options": [
+      {
+        "key": "A",
+        "text": "current year's profit after providing depreciation"
+      },
+      {
+        "key": "B",
+        "text": "undistributed profits for any previous financial year or years after providing for depreciation"
+      },
+      {
+        "key": "C",
+        "text": "profit on revaluation of any fixed assets"
+      },
+      {
+        "key": "D",
+        "text": "money provided by the Central Government or a State Government"
+      }
+    ],
+    "answer": "C",
+    "answerText": "profit on revaluation of any fixed assets"
+  },
+  {
+    "id": 28,
+    "question": "Proving the truth means vouching of ___________________.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Payment"
+      },
+      {
+        "key": "B",
+        "text": "Expenses"
+      },
+      {
+        "key": "C",
+        "text": "Assets"
+      },
+      {
+        "key": "D",
+        "text": "Liabilities"
+      }
+    ],
+    "answer": "B",
+    "answerText": "Expenses"
+  },
+  {
+    "id": 29,
+    "question": "Audit of debenture is covered under section",
+    "options": [
+      {
+        "key": "A",
+        "text": "70"
+      },
+      {
+        "key": "B",
+        "text": "71"
+      },
+      {
+        "key": "C",
+        "text": "72"
+      },
+      {
+        "key": "D",
+        "text": "73"
+      }
+    ],
+    "answer": "B",
+    "answerText": "71"
+  },
+  {
+    "id": 30,
+    "question": "Declaration of dividend is covered under section _____________ of the Companies Act, 2013.",
+    "options": [
+      {
+        "key": "A",
+        "text": "122"
+      },
+      {
+        "key": "B",
+        "text": "123"
+      },
+      {
+        "key": "C",
+        "text": "124"
+      },
+      {
+        "key": "D",
+        "text": "125"
+      }
+    ],
+    "answer": "B",
+    "answerText": "123"
+  },
+  {
+    "id": 31,
+    "question": "An audit report is the __________ product of audit.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Main"
+      },
+      {
+        "key": "B",
+        "text": "Final"
+      },
+      {
+        "key": "C",
+        "text": "Semi final"
+      },
+      {
+        "key": "D",
+        "text": "None of the above"
+      }
+    ],
+    "answer": "B",
+    "answerText": "Final"
+  },
+  {
+    "id": 32,
+    "question": "Audit is conducted to draw overall opinion on _________.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Financial Statement"
+      },
+      {
+        "key": "B",
+        "text": "Cost Statement"
+      },
+      {
+        "key": "C",
+        "text": "Income Statement"
+      },
+      {
+        "key": "D",
+        "text": "None of the above."
+      }
+    ],
+    "answer": "A",
+    "answerText": "Financial Statement"
+  },
+  {
+    "id": 33,
+    "question": "SA-700 stands for ________.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Audit Planning"
+      },
+      {
+        "key": "B",
+        "text": "Joint Auditor"
+      },
+      {
+        "key": "C",
+        "text": "Forming an opinion and reporting on Financial Statement"
+      },
+      {
+        "key": "D",
+        "text": "None of the above"
+      }
+    ],
+    "answer": "C",
+    "answerText": "Forming an opinion and reporting on Financial Statement"
+  },
+  {
+    "id": 34,
+    "question": "An auditor should submit a Disclaimer of Opinion when",
+    "options": [
+      {
+        "key": "A",
+        "text": "he is satisfied with the truth and fairness of financial statements"
+      },
+      {
+        "key": "B",
+        "text": "he has certain reservations as to the presentation of truth and fairness in financial statements"
+      },
+      {
+        "key": "C",
+        "text": "some material information is not available"
+      },
+      {
+        "key": "D",
+        "text": "the effect of any disagreement with the management is not so material"
+      }
+    ],
+    "answer": "C",
+    "answerText": "some material information is not available"
+  },
+  {
+    "id": 35,
+    "question": "Objective of an Audit is to formulate an overall opinion on",
+    "options": [
+      {
+        "key": "A",
+        "text": "Cost Statement"
+      },
+      {
+        "key": "B",
+        "text": "Financial Statement"
+      },
+      {
+        "key": "C",
+        "text": "Books of Accounts"
+      },
+      {
+        "key": "D",
+        "text": "None of these"
+      }
+    ],
+    "answer": "B",
+    "answerText": "Financial Statement"
+  },
+  {
+    "id": 36,
+    "question": "While conducting audit of financial statement auditor need to comply with",
+    "options": [
+      {
+        "key": "A",
+        "text": "Cost Audit Standards"
+      },
+      {
+        "key": "B",
+        "text": "Secretarial standards"
+      },
+      {
+        "key": "C",
+        "text": "Auditing Standards"
+      },
+      {
+        "key": "D",
+        "text": "None of the above"
+      }
+    ],
+    "answer": "C",
+    "answerText": "Auditing Standards"
+  },
+  {
+    "id": 37,
+    "question": "The assets protection is possible through",
+    "options": [
+      {
+        "key": "A",
+        "text": "Internal Audit"
+      },
+      {
+        "key": "B",
+        "text": "Internal Control"
+      },
+      {
+        "key": "C",
+        "text": "Internal Check"
+      },
+      {
+        "key": "D",
+        "text": "None of the above"
+      }
+    ],
+    "answer": "A",
+    "answerText": "Internal Audit"
+  },
+  {
+    "id": 38,
+    "question": "Review of internal control system is very important for the auditor as the effectives of internal control system will determine the extent of checking to be done by the:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Management"
+      },
+      {
+        "key": "B",
+        "text": "Auditor"
+      },
+      {
+        "key": "C",
+        "text": "Accountant"
+      },
+      {
+        "key": "D",
+        "text": "None of the above"
+      }
+    ],
+    "answer": "B",
+    "answerText": "Auditor"
+  },
+  {
+    "id": 39,
+    "question": "Which of the following is not an audit risk?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Inherent Risk"
+      },
+      {
+        "key": "B",
+        "text": "Detection Risk"
+      },
+      {
+        "key": "C",
+        "text": "Control Risk"
+      },
+      {
+        "key": "D",
+        "text": "Omission Risk"
+      }
+    ],
+    "answer": "D",
+    "answerText": "Omission Risk"
+  },
+  {
+    "id": 40,
+    "question": "Permanent Audit File does not contain",
+    "options": [
+      {
+        "key": "A",
+        "text": "a record of study and evaluation of internal control system"
+      },
+      {
+        "key": "B",
+        "text": "significant audit observations of earlier years"
+      },
+      {
+        "key": "C",
+        "text": "copies of management letters"
+      },
+      {
+        "key": "D",
+        "text": "analysis of significant ratios and trends"
+      }
+    ],
+    "answer": "C",
+    "answerText": "copies of management letters"
+  },
+  {
+    "id": 41,
+    "question": "Audit Procedures to obtain audit evidences include",
+    "options": [
+      {
+        "key": "A",
+        "text": "Compliance Procedure"
+      },
+      {
+        "key": "B",
+        "text": "Substantive Procedure"
+      },
+      {
+        "key": "C",
+        "text": "Both (A) and (B)"
+      },
+      {
+        "key": "D",
+        "text": "Neither (A) nor (B)"
+      }
+    ],
+    "answer": "C",
+    "answerText": "Both (A) and (B)"
+  },
+  {
+    "id": 42,
+    "question": "The _________________ is also expected to provide the resources needed and select staff members to accompany the auditors.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Auditor"
+      },
+      {
+        "key": "B",
+        "text": "Client"
+      },
+      {
+        "key": "C",
+        "text": "Internal auditor"
+      },
+      {
+        "key": "D",
+        "text": "Auditee"
+      }
+    ],
+    "answer": "D",
+    "answerText": "Auditee"
+  },
+  {
+    "id": 43,
+    "question": "Each of the three parties involved in an audit _____________ plays a role that contributes to its success.",
+    "options": [
+      {
+        "key": "A",
+        "text": "the client, the auditor, and the auditee"
+      },
+      {
+        "key": "B",
+        "text": "the client, the auditor, and the internal auditor"
+      },
+      {
+        "key": "C",
+        "text": "the client, the moderator, and the auditee"
+      },
+      {
+        "key": "D",
+        "text": "the client, the auditor, and the cost auditor"
+      }
+    ],
+    "answer": "A",
+    "answerText": "the client, the auditor, and the auditee"
+  },
+  {
+    "id": 44,
+    "question": "SA 230 stands for ___________________.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Quality control for an audit of financial Statements"
+      },
+      {
+        "key": "B",
+        "text": "Agreeing the terms of Audit engagements"
+      },
+      {
+        "key": "C",
+        "text": "Audit Documentation"
+      },
+      {
+        "key": "D",
+        "text": "Responsibility of Joint Auditor"
+      }
+    ],
+    "answer": "C",
+    "answerText": "Audit Documentation"
+  },
+  {
+    "id": 45,
+    "question": "Permanent Audit file contains _________________.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Copies of management letters"
+      },
+      {
+        "key": "B",
+        "text": "Audit Programme"
+      },
+      {
+        "key": "C",
+        "text": "Analysis of transaction and balances"
+      },
+      {
+        "key": "D",
+        "text": "Analysis of significant ratios and trends"
+      }
+    ],
+    "answer": "D",
+    "answerText": "Analysis of significant ratios and trends"
+  },
+  {
+    "id": 46,
+    "question": "The purpose of internal audit is to protect the",
+    "options": [
+      {
+        "key": "A",
+        "text": "Assets"
+      },
+      {
+        "key": "B",
+        "text": "Audit staff"
+      },
+      {
+        "key": "C",
+        "text": "Accountant"
+      },
+      {
+        "key": "D",
+        "text": "Management"
+      }
+    ],
+    "answer": "A",
+    "answerText": "Assets"
+  },
+  {
+    "id": 47,
+    "question": "Final Audit is known as ______.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Tax Audit"
+      },
+      {
+        "key": "B",
+        "text": "Internal Audit"
+      },
+      {
+        "key": "C",
+        "text": "Annual Audit"
+      },
+      {
+        "key": "D",
+        "text": "All of the above"
+      }
+    ],
+    "answer": "C",
+    "answerText": "Annual Audit"
+  },
+  {
+    "id": 48,
+    "question": "SA 300 stands for __________.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Responsibility of Joint Auditor"
+      },
+      {
+        "key": "B",
+        "text": "Overall planning of audit"
+      },
+      {
+        "key": "C",
+        "text": "Audit Planning"
+      },
+      {
+        "key": "D",
+        "text": "None of the above"
+      }
+    ],
+    "answer": "C",
+    "answerText": "Audit Planning"
+  },
+  {
+    "id": 49,
+    "question": "An auditor is required to retain the books of accounts for how long?",
+    "options": [
+      {
+        "key": "A",
+        "text": "1 yrs"
+      },
+      {
+        "key": "B",
+        "text": "5 yrs"
+      },
+      {
+        "key": "C",
+        "text": "7 yrs"
+      },
+      {
+        "key": "D",
+        "text": "None of the above"
+      }
+    ],
+    "answer": "C",
+    "answerText": "7 yrs"
+  },
+  {
+    "id": 50,
+    "question": "SA 530 stands for",
+    "options": [
+      {
+        "key": "A",
+        "text": "Audit Documentation"
+      },
+      {
+        "key": "B",
+        "text": "Audit Sampling"
+      },
+      {
+        "key": "C",
+        "text": "Responsibility of Joint Auditor"
+      },
+      {
+        "key": "D",
+        "text": "Agreeing the terms of Audit Engagements"
+      }
+    ],
+    "answer": "B",
+    "answerText": "Audit Sampling"
+  },
+  {
+    "id": 51,
+    "question": "Which of the following services cannot be rendered by an auditor as per Companies Act 2013?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Vouching"
+      },
+      {
+        "key": "B",
+        "text": "Verification of assets and liabilities"
+      },
+      {
+        "key": "C",
+        "text": "Issuing certificates on relevant matters"
+      },
+      {
+        "key": "D",
+        "text": "Providing investment advisory services"
+      }
+    ],
+    "answer": "D",
+    "answerText": "Providing investment advisory services"
+  },
+  {
+    "id": 52,
+    "question": "Various types of quality audits are;",
+    "options": [
+      {
+        "key": "A",
+        "text": "Product"
+      },
+      {
+        "key": "B",
+        "text": "Process"
+      },
+      {
+        "key": "C",
+        "text": "Management (system)"
+      },
+      {
+        "key": "D",
+        "text": "Registration (certification)"
+      },
+      {
+        "key": "E",
+        "text": "All of above"
+      }
+    ],
+    "answer": "E",
+    "answerText": "All of above"
+  },
+  {
+    "id": 53,
+    "question": "When the auditor is an employee of the organization being audited (auditee), the audit is classified as a ____ Quality audit.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Internal"
+      },
+      {
+        "key": "B",
+        "text": "External"
+      },
+      {
+        "key": "C",
+        "text": "Compliance"
+      },
+      {
+        "key": "D",
+        "text": "Both A & B"
+      }
+    ],
+    "answer": "A",
+    "answerText": "Internal"
+  },
+  {
+    "id": 54,
+    "question": "The most comprehensive type of audit is the ____ system audit, which examines suitability and effectiveness of the system as a whole.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Quantity"
+      },
+      {
+        "key": "B",
+        "text": "Quality"
+      },
+      {
+        "key": "C",
+        "text": "Preliminary"
+      },
+      {
+        "key": "D",
+        "text": "Sequential"
+      }
+    ],
+    "answer": "B",
+    "answerText": "Quality"
+  },
+  {
+    "id": 55,
+    "question": "Audit is a fact-finding process that compares actual results with ______",
+    "options": [
+      {
+        "key": "A",
+        "text": "Specified standards and plans"
+      },
+      {
+        "key": "B",
+        "text": "Expected results"
+      },
+      {
+        "key": "C",
+        "text": "Premature results"
+      },
+      {
+        "key": "D",
+        "text": "Preliminary results"
+      }
+    ],
+    "answer": "A",
+    "answerText": "Specified standards and plans"
+  },
+  {
+    "id": 56,
+    "question": "CAAT stands for-",
+    "options": [
+      {
+        "key": "A",
+        "text": "Cornwall Air Ambulance Trust"
+      },
+      {
+        "key": "B",
+        "text": "Children Air Ambulance Trust"
+      },
+      {
+        "key": "C",
+        "text": "Center for alternatives to Animal Testing"
+      },
+      {
+        "key": "D",
+        "text": "Computer Assisted Auditing Technique"
+      }
+    ],
+    "answer": "D",
+    "answerText": "Computer Assisted Auditing Technique"
+  },
+  {
+    "id": 57,
+    "question": "Chartered Accountants have to retain the working papers for-",
+    "options": [
+      {
+        "key": "A",
+        "text": "2 yrs"
+      },
+      {
+        "key": "B",
+        "text": "3 yrs"
+      },
+      {
+        "key": "C",
+        "text": "5 yrs"
+      },
+      {
+        "key": "D",
+        "text": "7 yrs"
+      }
+    ],
+    "answer": "D",
+    "answerText": "7 yrs"
+  },
+  {
+    "id": 58,
+    "question": "SA 210 stands for-",
+    "options": [
+      {
+        "key": "A",
+        "text": "Quality control for an audit of financial Statements"
+      },
+      {
+        "key": "B",
+        "text": "Agreeing the terms of Audit engagements."
+      },
+      {
+        "key": "C",
+        "text": "Audit Documentation"
+      },
+      {
+        "key": "D",
+        "text": "Responsibility of Joint Auditor"
+      }
+    ],
+    "answer": "B",
+    "answerText": "Agreeing the terms of Audit engagements"
+  },
+  {
+    "id": 59,
+    "question": "Current Audit file contains-",
+    "options": [
+      {
+        "key": "A",
+        "text": "AOA and MOA of the company"
+      },
+      {
+        "key": "B",
+        "text": "Analysis of significant ratios and trends"
+      },
+      {
+        "key": "C",
+        "text": "Notes regarding significant accounting policies"
+      },
+      {
+        "key": "D",
+        "text": "Audit programme"
+      }
+    ],
+    "answer": "D",
+    "answerText": "Audit programme"
+  },
+  {
+    "id": 60,
+    "question": "The purpose of Internal audit is to detect the error in the;",
+    "options": [
+      {
+        "key": "A",
+        "text": "Accounting records"
+      },
+      {
+        "key": "B",
+        "text": "Employees records"
+      },
+      {
+        "key": "C",
+        "text": "Cash records"
+      },
+      {
+        "key": "D",
+        "text": "Bank records"
+      }
+    ],
+    "answer": "A",
+    "answerText": "Accounting records"
+  },
+  {
+    "id": 61,
+    "question": "The purpose of internal audit is to determine liabilities of;",
+    "options": [
+      {
+        "key": "A",
+        "text": "Employer"
+      },
+      {
+        "key": "B",
+        "text": "Employees"
+      },
+      {
+        "key": "C",
+        "text": "Accountant"
+      },
+      {
+        "key": "D",
+        "text": "External auditor"
+      }
+    ],
+    "answer": "B",
+    "answerText": "Employees"
+  },
+  {
+    "id": 62,
+    "question": "The function of internal audit is meant for-",
+    "options": [
+      {
+        "key": "A",
+        "text": "Dearth of Staff"
+      },
+      {
+        "key": "B",
+        "text": "Dearth of time"
+      },
+      {
+        "key": "C",
+        "text": "Dearth of time and funds"
+      },
+      {
+        "key": "D",
+        "text": "Dearth of funds"
+      }
+    ],
+    "answer": "A",
+    "answerText": "Dearth of Staff"
+  },
+  {
+    "id": 63,
+    "question": "Check list contains the instruction to be followed by the –",
+    "options": [
+      {
+        "key": "A",
+        "text": "Internal Auditor"
+      },
+      {
+        "key": "B",
+        "text": "External Auditor"
+      },
+      {
+        "key": "C",
+        "text": "Audit Assistants"
+      },
+      {
+        "key": "D",
+        "text": "Employee of the organization"
+      }
+    ],
+    "answer": "C",
+    "answerText": "Audit Assistants"
+  },
+  {
+    "id": 64,
+    "question": "The __________ shall act as the secretary of the Audit Committee.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Employee"
+      },
+      {
+        "key": "B",
+        "text": "Auditor"
+      },
+      {
+        "key": "C",
+        "text": "Company Secretary"
+      },
+      {
+        "key": "D",
+        "text": "Chairman"
+      }
+    ],
+    "answer": "C",
+    "answerText": "Company Secretary"
+  },
+  {
+    "id": 65,
+    "question": "A nomination and remuneration committee should have _____ directors.",
+    "options": [
+      {
+        "key": "A",
+        "text": "3"
+      },
+      {
+        "key": "B",
+        "text": "2"
+      },
+      {
+        "key": "C",
+        "text": "1"
+      },
+      {
+        "key": "D",
+        "text": "4"
+      }
+    ],
+    "answer": "A",
+    "answerText": "3"
+  },
+  {
+    "id": 66,
+    "question": "If the Debentures are issued as collateral security either to Banks or Creditors the Auditor needs to ensure that such issue is approved by",
+    "options": [
+      {
+        "key": "A",
+        "text": "Shareholders"
+      },
+      {
+        "key": "B",
+        "text": "Board of Directors"
+      },
+      {
+        "key": "C",
+        "text": "Debenture Trustee"
+      },
+      {
+        "key": "D",
+        "text": "Audit Committee"
+      }
+    ],
+    "answer": "B",
+    "answerText": "Board of Directors"
+  },
+  {
+    "id": 67,
+    "question": "As per SQC 1, Audit working papers should be retained for a period of",
+    "options": [
+      {
+        "key": "A",
+        "text": "2 years"
+      },
+      {
+        "key": "B",
+        "text": "5 years"
+      },
+      {
+        "key": "C",
+        "text": "7 years"
+      },
+      {
+        "key": "D",
+        "text": "10 years"
+      }
+    ],
+    "answer": "C",
+    "answerText": "7 years"
+  },
+  {
+    "id": 68,
+    "question": "Internal Auditor is appointed by",
+    "options": [
+      {
+        "key": "A",
+        "text": "Audit Committee"
+      },
+      {
+        "key": "B",
+        "text": "Shareholders in General Meeting"
+      },
+      {
+        "key": "C",
+        "text": "Extraordinary General Meeting"
+      },
+      {
+        "key": "D",
+        "text": "Board of Directors"
+      }
+    ],
+    "answer": "D",
+    "answerText": "Board of Directors"
+  },
+  {
+    "id": 69,
+    "question": "Internal Control Questionnaire contains the questions which need to be followed by the _______________________.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Employer of the organisation"
+      },
+      {
+        "key": "B",
+        "text": "Employee of the organisation"
+      },
+      {
+        "key": "C",
+        "text": "Auditor of the entity"
+      },
+      {
+        "key": "D",
+        "text": "Banker to the organisation"
+      }
+    ],
+    "answer": "B",
+    "answerText": "Employee of the organisation"
+  },
+  {
+    "id": 70,
+    "question": "Which of the following is not included in the Current Audit File?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Memorandum and Articles of Association"
+      },
+      {
+        "key": "B",
+        "text": "Current year’s audit programme"
+      },
+      {
+        "key": "C",
+        "text": "Internal Control Questionnaire"
+      },
+      {
+        "key": "D",
+        "text": "Copies of budget"
+      }
+    ],
+    "answer": "A",
+    "answerText": "Memorandum and Articles of Association"
+  },
+  {
+    "id": 71,
+    "question": "Which of the following is not external audit evidence?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Quotations"
+      },
+      {
+        "key": "B",
+        "text": "Confirmation from debtors"
+      },
+      {
+        "key": "C",
+        "text": "Goods Received Note"
+      },
+      {
+        "key": "D",
+        "text": "Confirmation from bankers"
+      }
+    ],
+    "answer": "C",
+    "answerText": "Goods Received Note"
+  },
+  {
+    "id": 72,
+    "question": "Audit documentation is covered by",
+    "options": [
+      {
+        "key": "A",
+        "text": "SA 220"
+      },
+      {
+        "key": "B",
+        "text": "SA 230"
+      },
+      {
+        "key": "C",
+        "text": "SA 520"
+      },
+      {
+        "key": "D",
+        "text": "SA 530"
+      }
+    ],
+    "answer": "B",
+    "answerText": "SA 230"
+  },
+  {
+    "id": 73,
+    "question": "Which of the following is not an example of internal audit evidence?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Credit Note and Debit Note"
+      },
+      {
+        "key": "B",
+        "text": "Sales Invoices"
+      },
+      {
+        "key": "G",
+        "text": "Quotations"
+      },
+      {
+        "key": "D",
+        "text": "Goods Received Notes"
+      }
+    ],
+    "answer": "G",
+    "answerText": "Quotations"
+  },
+  {
+    "id": 74,
+    "question": "Form is used for the purpose of intimation of appointment of cost auditor by the company to the Central Govt.",
+    "options": [
+      {
+        "key": "A",
+        "text": "CRA-1"
+      },
+      {
+        "key": "B",
+        "text": "CRA-2"
+      },
+      {
+        "key": "C",
+        "text": "CRA-3"
+      },
+      {
+        "key": "D",
+        "text": "CRA-4"
+      }
+    ],
+    "answer": "B",
+    "answerText": "CRA-2"
+  },
+  {
+    "id": 75,
+    "question": "No audit firm shall be appointed or reappointed as auditor for more than term(s) of consecutive years.",
+    "options": [
+      {
+        "key": "A",
+        "text": "one, four"
+      },
+      {
+        "key": "B",
+        "text": "two, four"
+      },
+      {
+        "key": "C",
+        "text": "one, five"
+      },
+      {
+        "key": "D",
+        "text": "two, five"
+      }
+    ],
+    "answer": "D",
+    "answerText": "two, five"
+  },
+  {
+    "id": 76,
+    "question": "Which of the following is not a basic element of audit report as per SA- 700 (Revised)?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Auditor's opinion"
+      },
+      {
+        "key": "B",
+        "text": "Basis of opinion"
+      },
+      {
+        "key": "C",
+        "text": "Report of Accrual Assumption"
+      },
+      {
+        "key": "D",
+        "text": "Key audit matters"
+      }
+    ],
+    "answer": "C",
+    "answerText": "Report of Accrual Assumption"
+  },
+  {
+    "id": 77,
+    "question": "Which of the following is not a part of rural self-governance system in India?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Gram Panchayat"
+      },
+      {
+        "key": "B",
+        "text": "Gram Parishad"
+      },
+      {
+        "key": "C",
+        "text": "Panchayat Samiti"
+      },
+      {
+        "key": "D",
+        "text": "Zilla Parishad"
+      }
+    ],
+    "answer": "B",
+    "answerText": "Gram Parishad"
+  },
+  {
+    "id": 78,
+    "question": "Casual vacancy in the office of a cost auditor is filled by",
+    "options": [
+      {
+        "key": "A",
+        "text": "Board of Directors"
+      },
+      {
+        "key": "B",
+        "text": "Shareholders"
+      },
+      {
+        "key": "C",
+        "text": "Government"
+      },
+      {
+        "key": "D",
+        "text": "Comptroller and Auditor General of India"
+      }
+    ],
+    "answer": "A",
+    "answerText": "Board of Directors"
+  },
+  {
+    "id": 79,
+    "question": "According to the Central Co-operatives Societies Act, percentage of the profits of a co-operative society should be transferred to a Reserve Fund before distribution of dividend or payment of bonus to its members.",
+    "options": [
+      {
+        "key": "A",
+        "text": "20%"
+      },
+      {
+        "key": "B",
+        "text": "25%"
+      },
+      {
+        "key": "C",
+        "text": "30%"
+      },
+      {
+        "key": "D",
+        "text": "35%"
+      }
+    ],
+    "answer": "B",
+    "answerText": "25%"
+  },
+  {
+    "id": 80,
+    "question": "Which of the following is an audit risk?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Financial Risk"
+      },
+      {
+        "key": "B",
+        "text": "Operational Risk"
+      },
+      {
+        "key": "C",
+        "text": "Control Risk"
+      },
+      {
+        "key": "D",
+        "text": "Systematic Risk"
+      }
+    ],
+    "answer": "C",
+    "answerText": "Control Risk"
+  },
+  {
+    "id": 81,
+    "question": "Internal Audit is mandatory for every unlisted public company having paid up share capital of during the preceding financial year.",
+    "options": [
+      {
+        "key": "A",
+        "text": "100 crores"
+      },
+      {
+        "key": "B",
+        "text": "50 crores"
+      },
+      {
+        "key": "C",
+        "text": "500 crores"
+      },
+      {
+        "key": "D",
+        "text": "200 crores"
+      }
+    ],
+    "answer": "B",
+    "answerText": "50 crores"
+  },
+  {
+    "id": 82,
+    "question": "Each qualified chartered accountant not in full time employment can be the auditor of at most companies.",
+    "options": [
+      {
+        "key": "A",
+        "text": "10"
+      },
+      {
+        "key": "B",
+        "text": "15"
+      },
+      {
+        "key": "C",
+        "text": "20"
+      },
+      {
+        "key": "D",
+        "text": "30"
+      }
+    ],
+    "answer": "C",
+    "answerText": "20"
+  },
+  {
+    "id": 83,
+    "question": "Auditor's duty to report fraud to the Central Government is guided by of the Companies Act, 2013.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Section 139(1)"
+      },
+      {
+        "key": "B",
+        "text": "Section 141(3)"
+      },
+      {
+        "key": "C",
+        "text": "Section 143(12)"
+      },
+      {
+        "key": "D",
+        "text": "Section 148(1)"
+      }
+    ],
+    "answer": "C",
+    "answerText": "Section 143(12)"
+  },
+  {
+    "id": 84,
+    "question": "The audit report where an Auditor gives an opinion on the truth and fairness of financial statements, subject to certain reservations, is known as",
+    "options": [
+      {
+        "key": "A",
+        "text": "Unqualified Audit Report"
+      },
+      {
+        "key": "B",
+        "text": "Qualified Audit Report"
+      },
+      {
+        "key": "C",
+        "text": "Adverse Audit Report"
+      },
+      {
+        "key": "D",
+        "text": "Disclaimer of Opinion"
+      }
+    ],
+    "answer": "B",
+    "answerText": "Qualified Audit Report"
+  },
+  {
+    "id": 85,
+    "question": "Which of the following statements is true?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Internal check is an independent appraisal."
+      },
+      {
+        "key": "B",
+        "text": "Internal check is an allocation of duties among the staff in such a way that it eliminates the chances of any duplicity of work."
+      },
+      {
+        "key": "C",
+        "text": "Internal check is an alternative to internal audit."
+      },
+      {
+        "key": "D",
+        "text": "Internal check is a reactive process."
+      }
+    ],
+    "answer": "A",
+    "answerText": "Internal check is an independent appraisal"
+  },
+  {
+    "id": 86,
+    "question": "Which of the following is not a basic principle of governing an audit as per SA 200?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Integrity"
+      },
+      {
+        "key": "B",
+        "text": "Confidentiality"
+      },
+      {
+        "key": "C",
+        "text": "Subjectivity"
+      },
+      {
+        "key": "D",
+        "text": "Audit evidence"
+      }
+    ],
+    "answer": "C",
+    "answerText": "Subjectivity"
+  },
+  {
+    "id": 87,
+    "question": "Audit working paper is the property of the",
+    "options": [
+      {
+        "key": "A",
+        "text": "Auditor"
+      },
+      {
+        "key": "B",
+        "text": "Government"
+      },
+      {
+        "key": "C",
+        "text": "Client"
+      },
+      {
+        "key": "D",
+        "text": "Registrar of Companies"
+      }
+    ],
+    "answer": "A",
+    "answerText": "Auditor"
+  },
+  {
+    "id": 88,
+    "question": "Which of the following is a part of functional classification of audit?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Continuous audit"
+      },
+      {
+        "key": "B",
+        "text": "Internal audit"
+      },
+      {
+        "key": "C",
+        "text": "Cost audit"
+      },
+      {
+        "key": "D",
+        "text": "Tax audit"
+      }
+    ],
+    "answer": "B",
+    "answerText": "Internal audit"
+  },
+  {
+    "id": 89,
+    "question": "Which of following is not a source of dividend?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Out of current year’s profit after providing for past losses"
+      },
+      {
+        "key": "B",
+        "text": "Out of profits of any previous financial year without providing depreciation"
+      },
+      {
+        "key": "C",
+        "text": "Out of profits for current year after providing for depreciation for current year"
+      },
+      {
+        "key": "D",
+        "text": "Out of past reserves subject to certain conditions"
+      }
+    ],
+    "answer": "B",
+    "answerText": "Out of profits of any previous financial year without providing depreciation"
+  },
+  {
+    "id": 90,
+    "question": "Which of the following services by an auditor is not restricted under Section 144 of the Companies Act 2013?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Actuarial services"
+      },
+      {
+        "key": "B",
+        "text": "Rendering outsourced financial services"
+      },
+      {
+        "key": "C",
+        "text": "Investment Advisory Services"
+      },
+      {
+        "key": "D",
+        "text": "Issuing Deposit Return Certificate"
+      }
+    ],
+    "answer": "D",
+    "answerText": "Issuing Deposit Return Certificate"
+  },
+  {
+    "id": 91,
+    "question": "Minimum penalty payable by a company for contravention of any provisions of Section 139 to 146 (both inclusive) of Companies Act 2013 is",
+    "options": [
+      {
+        "key": "A",
+        "text": "Rs.25000"
+      },
+      {
+        "key": "B",
+        "text": "Rs.100000"
+      },
+      {
+        "key": "C",
+        "text": "Rs.30000"
+      },
+      {
+        "key": "D",
+        "text": "Rs.15000"
+      }
+    ],
+    "answer": "A",
+    "answerText": "Rs.25000"
+  },
+  {
+    "id": 92,
+    "question": "Test checking requires application of _____________________.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Mathematical theory"
+      },
+      {
+        "key": "B",
+        "text": "sampling theory"
+      },
+      {
+        "key": "C",
+        "text": "Geometry theory"
+      },
+      {
+        "key": "D",
+        "text": "Stakeholder’s theory"
+      }
+    ],
+    "answer": "B",
+    "answerText": "sampling theory"
+  },
+  {
+    "id": 93,
+    "question": "Which of the following is not a content of audit report as per CARO _____________.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Inventory"
+      },
+      {
+        "key": "B",
+        "text": "Acceptance of Deposit"
+      },
+      {
+        "key": "C",
+        "text": "Recruitment of employees"
+      },
+      {
+        "key": "D",
+        "text": "Repayment of loan"
+      }
+    ],
+    "answer": "C",
+    "answerText": "Recruitment of employees"
+  },
+  {
+    "id": 94,
+    "question": "Member of the Institute of Company Secretaries of India are eligible to conduct Secretarial Audit if he/she is having a valid _________________.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Membership No."
+      },
+      {
+        "key": "B",
+        "text": "PAN No."
+      },
+      {
+        "key": "C",
+        "text": "Certificate of Practice"
+      },
+      {
+        "key": "D",
+        "text": "None of the above"
+      }
+    ],
+    "answer": "C",
+    "answerText": "Certificate of Practice"
+  },
+  {
+    "id": 95,
+    "question": "Cooling period of an individual auditor is",
+    "options": [
+      {
+        "key": "A",
+        "text": "One term of 5 years"
+      },
+      {
+        "key": "B",
+        "text": "Two consecutive terms of 5 years each"
+      },
+      {
+        "key": "C",
+        "text": "One term of 4 years"
+      },
+      {
+        "key": "D",
+        "text": "Two consecutive terms of 4 years each"
+      }
+    ],
+    "answer": "A",
+    "answerText": "One term of 5 years"
+  },
+  {
+    "id": 96,
+    "question": "Preventive Control is a type of",
+    "options": [
+      {
+        "key": "A",
+        "text": "Internal Control"
+      },
+      {
+        "key": "B",
+        "text": "Detective Control"
+      },
+      {
+        "key": "C",
+        "text": "Verification"
+      },
+      {
+        "key": "D",
+        "text": "None of the above"
+      }
+    ],
+    "answer": "A",
+    "answerText": "Internal Control"
+  },
+  {
+    "id": 97,
+    "question": "An effective internal control system consists of which of the following steps?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Control Environment"
+      },
+      {
+        "key": "B",
+        "text": "Assessment of Risk"
+      },
+      {
+        "key": "C",
+        "text": "Control Activities"
+      },
+      {
+        "key": "D",
+        "text": "All of the above"
+      }
+    ],
+    "answer": "D",
+    "answerText": "All of the above"
+  },
+  {
+    "id": 98,
+    "question": "Which of the following is / are method to obtain Audit Evidence",
+    "options": [
+      {
+        "key": "A",
+        "text": "Observation"
+      },
+      {
+        "key": "B",
+        "text": "Computation"
+      },
+      {
+        "key": "C",
+        "text": "Analytical Review"
+      },
+      {
+        "key": "D",
+        "text": "All of the above"
+      }
+    ],
+    "answer": "D",
+    "answerText": "All of the above"
+  },
+  {
+    "id": 99,
+    "question": "Which of the following is/are step (s) of environmental audit?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Selection and scheduling of facility to audit."
+      },
+      {
+        "key": "B",
+        "text": "Assessment of Internal control"
+      },
+      {
+        "key": "C",
+        "text": "production of draft report"
+      },
+      {
+        "key": "D",
+        "text": "All of the above"
+      }
+    ],
+    "answer": "D",
+    "answerText": "All of the above"
+  },
+  {
+    "id": 100,
+    "question": "Which of the following contains Transaction Audit?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Expenditure Audit & Receipts Audit"
+      },
+      {
+        "key": "B",
+        "text": "Expenditure Audit & Income Audit"
+      },
+      {
+        "key": "C",
+        "text": "Payments Audit & Receipts Audit"
+      },
+      {
+        "key": "D",
+        "text": "None of the above"
+      }
+    ],
+    "answer": "A",
+    "answerText": "Expenditure Audit & Receipts Audit"
+  },
+  {
+    "id": 101,
+    "question": "Which of the following is not an essential feature of auditing?",
+    "options": [
+      {
+        "key": "A",
+        "text": "It involves evaluation & verification of the relevance, reliability and adequacy of evidence in support of verifiable information such as vouchers, documents, explanations."
+      },
+      {
+        "key": "B",
+        "text": "It is analytical, critical and investigative review of systems of Accounting & Internal Controls."
+      },
+      {
+        "key": "C",
+        "text": "The information audited are nonfinancial in nature."
+      },
+      {
+        "key": "D",
+        "text": "There should be standards or criteria for evaluation of the information in a systematic & scientific manner."
+      }
+    ],
+    "answer": "C",
+    "answerText": "The information audited are nonfinancial in nature."
+  },
+  {
+    "id": 102,
+    "question": "The word “Auditing” has been derived from Latin word “audire” which means_________________.",
+    "options": [
+      {
+        "key": "A",
+        "text": "To Hear"
+      },
+      {
+        "key": "B",
+        "text": "To verify"
+      },
+      {
+        "key": "C",
+        "text": "To Examine"
+      },
+      {
+        "key": "D",
+        "text": "To Identify"
+      }
+    ],
+    "answer": "A",
+    "answerText": "To Hear"
+  },
+  {
+    "id": 103,
+    "question": "Management is interested in the Financial Statements for __________________.",
+    "options": [
+      {
+        "key": "A",
+        "text": "For day-to-day decision-making"
+      },
+      {
+        "key": "B",
+        "text": "For Collection of Taxes"
+      },
+      {
+        "key": "C",
+        "text": "For research purpose"
+      },
+      {
+        "key": "D",
+        "text": "None of the above"
+      }
+    ],
+    "answer": "A",
+    "answerText": "For day-to-day decision-making"
+  },
+  {
+    "id": 104,
+    "question": "Government is interested in the Financial Statements for____________________.",
+    "options": [
+      {
+        "key": "A",
+        "text": "For day-to-day decision-making"
+      },
+      {
+        "key": "B",
+        "text": "For Collection of Taxes"
+      },
+      {
+        "key": "C",
+        "text": "For research purpose"
+      },
+      {
+        "key": "D",
+        "text": "None of the above"
+      }
+    ],
+    "answer": "B",
+    "answerText": "For Collection of Taxes"
+  },
+  {
+    "id": 105,
+    "question": "Verification of the value of assets, liabilities, and the balance of reserves, provision and the amount of profit earned or loss suffered by an entity is called as ____________.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Continuous audit"
+      },
+      {
+        "key": "B",
+        "text": "Balance sheet audit"
+      },
+      {
+        "key": "C",
+        "text": "Interim audit"
+      },
+      {
+        "key": "D",
+        "text": "Partial audit"
+      }
+    ],
+    "answer": "B",
+    "answerText": "Balance sheet audit"
+  },
+  {
+    "id": 106,
+    "question": "Audit in depth synonymous for _______________",
+    "options": [
+      {
+        "key": "A",
+        "text": "Examination in Depth"
+      },
+      {
+        "key": "B",
+        "text": "Completed audit"
+      },
+      {
+        "key": "C",
+        "text": "Final audit"
+      },
+      {
+        "key": "D",
+        "text": "Internal audit"
+      }
+    ],
+    "answer": "A",
+    "answerText": "Examination in Depth"
+  },
+  {
+    "id": 107,
+    "question": "Test Checking reduces the __________.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Power of an auditor"
+      },
+      {
+        "key": "B",
+        "text": "Expenses of auditor"
+      },
+      {
+        "key": "C",
+        "text": "Work of an auditor"
+      },
+      {
+        "key": "D",
+        "text": "Liability of an auditor"
+      }
+    ],
+    "answer": "C",
+    "answerText": "Work of an auditor"
+  },
+  {
+    "id": 108,
+    "question": "A flow chart, made by the auditor, of an entity’s internal control system is a graphic representation that depicts the auditor’s ____________________.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Understanding of the system"
+      },
+      {
+        "key": "B",
+        "text": "Understanding of fraud risk factors"
+      },
+      {
+        "key": "C",
+        "text": "Documentation of assessment of control risk"
+      },
+      {
+        "key": "D",
+        "text": "Both 1 and 3"
+      }
+    ],
+    "answer": "A",
+    "answerText": "Understanding of the system"
+  },
+  {
+    "id": 109,
+    "question": "Internal auditor is appointed by _________.",
+    "options": [
+      {
+        "key": "A",
+        "text": "The Management"
+      },
+      {
+        "key": "B",
+        "text": "The Shareholders"
+      },
+      {
+        "key": "C",
+        "text": "The Government"
+      },
+      {
+        "key": "D",
+        "text": "The Statutory Body"
+      }
+    ],
+    "answer": "A",
+    "answerText": "The Management"
+  },
+  {
+    "id": 110,
+    "question": "The work of one clerk is automatically check by another clerk is called ___________.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Internal control"
+      },
+      {
+        "key": "B",
+        "text": "Internal check"
+      },
+      {
+        "key": "C",
+        "text": "Internal audit"
+      },
+      {
+        "key": "D",
+        "text": "None of the above"
+      }
+    ],
+    "answer": "B",
+    "answerText": "Internal check"
+  },
+  {
+    "id": 111,
+    "question": "An internal control includes ____________.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Internal Audit"
+      },
+      {
+        "key": "B",
+        "text": "Internal Check"
+      },
+      {
+        "key": "C",
+        "text": "Both 1 and 2"
+      },
+      {
+        "key": "D",
+        "text": "None of the above"
+      }
+    ],
+    "answer": "C",
+    "answerText": "Both 1 and 2"
+  },
+  {
+    "id": 112,
+    "question": "The most important objective of internal audit is ____________.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Early detection of errors and fraud"
+      },
+      {
+        "key": "B",
+        "text": "Facilitating final audit"
+      },
+      {
+        "key": "C",
+        "text": "Early finalization of annual account"
+      },
+      {
+        "key": "D",
+        "text": "Ensuring systematic accounting"
+      }
+    ],
+    "answer": "A",
+    "answerText": "Early detection of errors and fraud"
+  },
+  {
+    "id": 113,
+    "question": "Internal check is meant for _______________.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Prevention of frauds"
+      },
+      {
+        "key": "B",
+        "text": "Detection of frauds"
+      },
+      {
+        "key": "C",
+        "text": "Helping audit is depth"
+      },
+      {
+        "key": "D",
+        "text": "Detection of errors"
+      }
+    ],
+    "answer": "A",
+    "answerText": "Prevention of frauds"
+  },
+  {
+    "id": 114,
+    "question": "Cut-off testing is performed during audit of sales to address the following assertion_______________.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Occurrence"
+      },
+      {
+        "key": "B",
+        "text": "Measurement"
+      },
+      {
+        "key": "C",
+        "text": "Cut-off"
+      },
+      {
+        "key": "D",
+        "text": "All of these"
+      }
+    ],
+    "answer": "C",
+    "answerText": "Cut-off"
+  },
+  {
+    "id": 115,
+    "question": "Which of the following is/are advantage/s of audit?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Audit is a tool, which different stakeholders can use to protect their interests in the enterprise"
+      },
+      {
+        "key": "B",
+        "text": "Audit is not only a corrective measure but has a deterrent effect. It serves as a moral check on the employees from committing defalcations or embezzlements"
+      },
+      {
+        "key": "C",
+        "text": "The employees of the organisation remain alert and vigilant as regards the updating of books of accounts and other records"
+      },
+      {
+        "key": "D",
+        "text": "All of these"
+      }
+    ],
+    "answer": "D",
+    "answerText": "All of these"
+  },
+  {
+    "id": 116,
+    "question": "________________________involves examination of legalities by blending the techniques of propriety audit, regularity, investigative and financial audits.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Forensic audit"
+      },
+      {
+        "key": "B",
+        "text": "Tax audit"
+      },
+      {
+        "key": "C",
+        "text": "Cost audit"
+      },
+      {
+        "key": "D",
+        "text": "Human Resource Audit"
+      }
+    ],
+    "answer": "A",
+    "answerText": "Forensic audit"
+  },
+  {
+    "id": 117,
+    "question": "Audit Documentation is related to",
+    "options": [
+      {
+        "key": "A",
+        "text": "SA 300"
+      },
+      {
+        "key": "B",
+        "text": "SA 230"
+      },
+      {
+        "key": "C",
+        "text": "SA 250"
+      },
+      {
+        "key": "D",
+        "text": "SA 310"
+      }
+    ],
+    "answer": "B",
+    "answerText": "SA 230"
+  },
+  {
+    "id": 118,
+    "question": "_________________ is a detailed plan of the auditing work to be performed, specifying the procedures to be followed in verification of each item and the financial statements and the estimated time required.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Audit programme"
+      },
+      {
+        "key": "B",
+        "text": "Flow-chart"
+      },
+      {
+        "key": "C",
+        "text": "Audit Documentation"
+      },
+      {
+        "key": "D",
+        "text": "Audit Working Papers"
+      }
+    ],
+    "answer": "A",
+    "answerText": "Audit programme"
+  },
+  {
+    "id": 119,
+    "question": "_____________refers to the possibility of material misstatement due to complex transactions or even due to organised fraud",
+    "options": [
+      {
+        "key": "A",
+        "text": "Control Risk"
+      },
+      {
+        "key": "B",
+        "text": "Inherent Risk"
+      },
+      {
+        "key": "C",
+        "text": "Detection Risk"
+      },
+      {
+        "key": "D",
+        "text": "None of these"
+      }
+    ],
+    "answer": "B",
+    "answerText": "Inherent Risk"
+  },
+  {
+    "id": 120,
+    "question": "Benefits of Audit Sampling are ____________________.",
+    "options": [
+      {
+        "key": "A",
+        "text": "It reduces the workload of the auditor"
+      },
+      {
+        "key": "B",
+        "text": "It saves time and cost"
+      },
+      {
+        "key": "C",
+        "text": "It gives dependable result as it is based on statistical sampling methods"
+      },
+      {
+        "key": "D",
+        "text": "All of these"
+      }
+    ],
+    "answer": "D",
+    "answerText": "All of these"
+  },
+  {
+    "id": 121,
+    "question": "The main role of _____________ includes recommending Auditing Standards, monitoring and enforcing compliance with Auditing Standards, and power to investigate.",
+    "options": [
+      {
+        "key": "A",
+        "text": "NFRA"
+      },
+      {
+        "key": "B",
+        "text": "NACAS"
+      },
+      {
+        "key": "C",
+        "text": "IFC"
+      },
+      {
+        "key": "D",
+        "text": "None of these"
+      }
+    ],
+    "answer": "A",
+    "answerText": "NFRA"
+  },
+  {
+    "id": 122,
+    "question": "NFRA consists which of the following?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Accounting Standards Committee"
+      },
+      {
+        "key": "B",
+        "text": "Auditing Standards Committee"
+      },
+      {
+        "key": "C",
+        "text": "Enforcement Committee"
+      },
+      {
+        "key": "D",
+        "text": "All of these"
+      }
+    ],
+    "answer": "D",
+    "answerText": "All of these"
+  },
+  {
+    "id": 123,
+    "question": "The term ‘________________________’ means the policies and procedures adopted by the company for ensuring the orderly and efficient conduct of its business, including adherence to company’s policies, the safeguarding of its assets, the prevention and detection of frauds and errors, the accuracy and completeness of the accounting records, and the timely preparation of reliable financial information.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Enforcement Committee"
+      },
+      {
+        "key": "B",
+        "text": "Internal Financial Controls"
+      },
+      {
+        "key": "C",
+        "text": "National Advisory Committee on Accounting Standards"
+      },
+      {
+        "key": "D",
+        "text": "National Financial Reporting Authority"
+      }
+    ],
+    "answer": "B",
+    "answerText": "Internal Financial Controls"
+  },
+  {
+    "id": 124,
+    "question": "Which of the following is not a duty of duties of the NFRA?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Recommend accounting and auditing policies and standards to be adopted by companies for approval by the Central Government."
+      },
+      {
+        "key": "B",
+        "text": "Monitor and enforce compliance with Income Tax Act and auditing standards."
+      },
+      {
+        "key": "C",
+        "text": "Perform such other functions and duties as may be necessary or incidental to the aforesaid functions and duties."
+      },
+      {
+        "key": "D",
+        "text": "Oversee the quality of service of the professions associated with ensuring compliance with such standards and suggest measures for improvement in the quality of service."
+      }
+    ],
+    "answer": "B",
+    "answerText": "Monitor and enforce compliance with Income Tax Act and auditing standards."
+  },
+  {
+    "id": 125,
+    "question": "An auditor expresses _____________ opinion on financial statements when the auditor, having obtained sufficient appropriate audit evidence, concludes that misstatements, either individually or in aggregate, are both material and pervasive to the financial statements.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Qualified"
+      },
+      {
+        "key": "B",
+        "text": "Disclaimer"
+      },
+      {
+        "key": "C",
+        "text": "Adverse"
+      },
+      {
+        "key": "D",
+        "text": "None of these"
+      }
+    ],
+    "answer": "C",
+    "answerText": "Adverse"
+  },
+  {
+    "id": 126,
+    "question": "Some situations when an auditor should express a qualified opinion is/are ________________________________.",
+    "options": [
+      {
+        "key": "A",
+        "text": "non-adherence to AS2 with regard to inventory valuation at the lower of cost and net realisable value."
+      },
+      {
+        "key": "B",
+        "text": "Auditor being prevented by the management from observing the counting of physical inventory where such action is material to the financial statements."
+      },
+      {
+        "key": "C",
+        "text": "Both 1 and 2"
+      },
+      {
+        "key": "D",
+        "text": "non-receipt of branch audit reports from a significant number of branches."
+      }
+    ],
+    "answer": "C",
+    "answerText": "Both 1 and 2"
+  },
+  {
+    "id": 127,
+    "question": "An audit report with an unmodified opinion is also known as ‘____________________’ or ‘Unqualified Report’",
+    "options": [
+      {
+        "key": "A",
+        "text": "Clean Report"
+      },
+      {
+        "key": "B",
+        "text": "Clear Report"
+      },
+      {
+        "key": "C",
+        "text": "Neet Report"
+      },
+      {
+        "key": "D",
+        "text": "Honest Report"
+      }
+    ],
+    "answer": "A",
+    "answerText": "Clean Report"
+  },
+  {
+    "id": 128,
+    "question": "Basic Elements of Audit Report as per Standards on Auditing are_________________________________________.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Key Audit Matters"
+      },
+      {
+        "key": "B",
+        "text": "Auditor’s Opinion"
+      },
+      {
+        "key": "C",
+        "text": "Basis for Opinion"
+      },
+      {
+        "key": "D",
+        "text": "All of these"
+      }
+    ],
+    "answer": "D",
+    "answerText": "All of these"
+  },
+  {
+    "id": 129,
+    "question": "As per Rule 11 of Companies (Audit and Auditors) Rules 2014, the auditor’s report shall also include his views and comments on which of the following matters?",
+    "options": [
+      {
+        "key": "A",
+        "text": "whether the company has disclosed the impact, if any, of pending litigations on its financial position in its financial statement;"
+      },
+      {
+        "key": "B",
+        "text": "whether the company has made provision, as required under any law or accounting standards, for material foreseeable losses, if any, on long term contracts including derivative contracts;"
+      },
+      {
+        "key": "C",
+        "text": "whether there has been any delay in transferring amounts, required to be transferred, to the Investor Education and Protection Fund by the company."
+      },
+      {
+        "key": "D",
+        "text": "All of these"
+      }
+    ],
+    "answer": "D",
+    "answerText": "All of these"
+  },
+  {
+    "id": 130,
+    "question": "Essential Characteristics of a Good Audit Report are_______________________________.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Simplicity, Clarity, Brevity, Firmness, Objectivity, Disclosure, Impartiality, Information based and Timeliness"
+      },
+      {
+        "key": "B",
+        "text": "Simplicity, Clarity, Brevity, Firmness, Objectivity, Disclosure, Impartiality, Information-based and Popularity"
+      },
+      {
+        "key": "C",
+        "text": "Simplicity, Clarity, Brevity, Firmness, Objectivity, Disclosure, Impartiality, Information based and ambiguity"
+      },
+      {
+        "key": "D",
+        "text": "None of these"
+      }
+    ],
+    "answer": "A",
+    "answerText": "Simplicity, Clarity, Brevity, Firmness, Objectivity, Disclosure, Impartiality, Information based and Timeliness"
+  },
+  {
+    "id": 131,
+    "question": "Auditor shall verify whether the unpaid dividend has been transferred to the Unpaid Dividend Account within _______ days from the expiry of ___________ days allowed for declaration and payment of dividend",
+    "options": [
+      {
+        "key": "A",
+        "text": "7,20"
+      },
+      {
+        "key": "B",
+        "text": "7,30"
+      },
+      {
+        "key": "C",
+        "text": "15,20"
+      },
+      {
+        "key": "D",
+        "text": "15,15"
+      }
+    ],
+    "answer": "B",
+    "answerText": "7,30"
+  },
+  {
+    "id": 132,
+    "question": "If debentures are redeemable, it cannot be redeemed in which of the following ways?",
+    "options": [
+      {
+        "key": "A",
+        "text": "By way of payment as donation"
+      },
+      {
+        "key": "B",
+        "text": "By payment whenever the company desires to do so"
+      },
+      {
+        "key": "C",
+        "text": "By way of personal drawing"
+      },
+      {
+        "key": "D",
+        "text": "By way of payment as shares without consideration"
+      }
+    ],
+    "answer": "A",
+    "answerText": "By way of payment as donation"
+  },
+  {
+    "id": 133,
+    "question": "The audit procedure to be applied in this context of Splitting of Shares are _________________",
+    "options": [
+      {
+        "key": "A",
+        "text": "The auditor shall confirm that alteration was authorised by articles"
+      },
+      {
+        "key": "B",
+        "text": "He should verify the minutes of the Board meeting and ordinary resolution passed in the general meeting in which the approval of members is obtained"
+      },
+      {
+        "key": "C",
+        "text": "He should verify that alteration had been effected in copies of Memorandum, Articles, etc."
+      },
+      {
+        "key": "D",
+        "text": "All of these"
+      }
+    ],
+    "answer": "D",
+    "answerText": "All of these"
+  },
+  {
+    "id": 134,
+    "question": "Audit Report contains ______________.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Details of Facts"
+      },
+      {
+        "key": "B",
+        "text": "Details of Frauds"
+      },
+      {
+        "key": "C",
+        "text": "Expression of Opinion"
+      },
+      {
+        "key": "D",
+        "text": "Expression of Suggestions"
+      }
+    ],
+    "answer": "C",
+    "answerText": "Expression of Opinion"
+  },
+  {
+    "id": 135,
+    "question": "Audit Certificate contains _____________.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Details of Facts"
+      },
+      {
+        "key": "B",
+        "text": "Details of Frauds"
+      },
+      {
+        "key": "C",
+        "text": "Expression of Opinion"
+      },
+      {
+        "key": "D",
+        "text": "Expression of Suggestions"
+      }
+    ],
+    "answer": "A",
+    "answerText": "Details of Facts"
+  },
+  {
+    "id": 136,
+    "question": "An auditor expresses ___________ opinion on financial statements when the auditor, having obtained sufficient appropriate audit evidence, concludes that misstatements, either individually or in aggregate, are both material and pervasive to the financial statements.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Qualified"
+      },
+      {
+        "key": "B",
+        "text": "Adverse"
+      },
+      {
+        "key": "C",
+        "text": "Modified"
+      },
+      {
+        "key": "D",
+        "text": "Disclaimer"
+      }
+    ],
+    "answer": "B",
+    "answerText": "Adverse"
+  },
+  {
+    "id": 137,
+    "question": "Any casual vacancy in a govt. company is filled by the CAG of India within days.",
+    "options": [
+      {
+        "key": "A",
+        "text": "15"
+      },
+      {
+        "key": "B",
+        "text": "30"
+      },
+      {
+        "key": "C",
+        "text": "45"
+      },
+      {
+        "key": "D",
+        "text": "60"
+      }
+    ],
+    "answer": "B",
+    "answerText": "30"
+  },
+  {
+    "id": 138,
+    "question": "A cost auditor submits his report along with reservations and observations in Form No.___________________",
+    "options": [
+      {
+        "key": "A",
+        "text": "CRA 1"
+      },
+      {
+        "key": "B",
+        "text": "CRA 2"
+      },
+      {
+        "key": "C",
+        "text": "CRA 3"
+      },
+      {
+        "key": "D",
+        "text": "CRA 4"
+      }
+    ],
+    "answer": "C",
+    "answerText": "CRA 3"
+  },
+  {
+    "id": 139,
+    "question": "An auditor shall submit a unmodified report when ________________________.",
+    "options": [
+      {
+        "key": "A",
+        "text": "The financial statements exhibit true and fair view"
+      },
+      {
+        "key": "B",
+        "text": "The financial statements are partially correct"
+      },
+      {
+        "key": "C",
+        "text": "The financial statements are incomplete"
+      },
+      {
+        "key": "D",
+        "text": "The financial statements are unavailable"
+      }
+    ],
+    "answer": "A",
+    "answerText": "The financial statements exhibit true and fair view"
+  },
+  {
+    "id": 140,
+    "question": "Which of the following is not a content of audit report as per CARO?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Inventory"
+      },
+      {
+        "key": "B",
+        "text": "Acceptance of deposit"
+      },
+      {
+        "key": "C",
+        "text": "Recruitment of employees"
+      },
+      {
+        "key": "D",
+        "text": "Repayment of loan"
+      }
+    ],
+    "answer": "C",
+    "answerText": "Recruitment of employees"
+  },
+  {
+    "id": 141,
+    "question": "Which of the following are the essential characteristics of a good audit report?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Simplicity"
+      },
+      {
+        "key": "B",
+        "text": "Clarity"
+      },
+      {
+        "key": "C",
+        "text": "Objectivity"
+      },
+      {
+        "key": "D",
+        "text": "All of these"
+      }
+    ],
+    "answer": "D",
+    "answerText": "All of these"
+  },
+  {
+    "id": 142,
+    "question": "Auditor of a company appointed u/s ____________shall not act as the cost auditor of the company.",
+    "options": [
+      {
+        "key": "A",
+        "text": "139"
+      },
+      {
+        "key": "B",
+        "text": "148"
+      },
+      {
+        "key": "C",
+        "text": "204"
+      },
+      {
+        "key": "D",
+        "text": "141"
+      }
+    ],
+    "answer": "A",
+    "answerText": "139"
+  },
+  {
+    "id": 143,
+    "question": "As per Section 139(9), a retiring auditor may be re-appointed at an annual general meeting, if:",
+    "options": [
+      {
+        "key": "A",
+        "text": "he is not disqualified for re-appointment"
+      },
+      {
+        "key": "B",
+        "text": "he has not given the company a notice in writing of his unwillingness to be re- appointed"
+      },
+      {
+        "key": "C",
+        "text": "a special resolution has not been passed at that meeting appointing some other auditor or providing expressly that he shall not be re-appointed"
+      },
+      {
+        "key": "D",
+        "text": "All of these"
+      }
+    ],
+    "answer": "D",
+    "answerText": "All of these"
+  },
+  {
+    "id": 144,
+    "question": "The first auditor of a company, other than a Government company, shall be appointed by the __________________________ within thirty days from the date of registration of the company.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Shareholders"
+      },
+      {
+        "key": "B",
+        "text": "Board of Directors"
+      },
+      {
+        "key": "C",
+        "text": "Government"
+      },
+      {
+        "key": "D",
+        "text": "Employees"
+      }
+    ],
+    "answer": "B",
+    "answerText": "Board of Directors"
+  },
+  {
+    "id": 145,
+    "question": "The company shall inform the auditor concerned of his or its appointment, and also file a notice of such appointment with the Registrar within fifteen days of the meeting in which the auditor is appointed in Form ____________.",
+    "options": [
+      {
+        "key": "A",
+        "text": "ADT 1"
+      },
+      {
+        "key": "B",
+        "text": "ADT 2"
+      },
+      {
+        "key": "C",
+        "text": "ADT 3"
+      },
+      {
+        "key": "D",
+        "text": "ADT 4"
+      }
+    ],
+    "answer": "A",
+    "answerText": "ADT 1"
+  },
+  {
+    "id": 146,
+    "question": "No individual shall be appointed or reappointed as auditor for more than one term of _______ consecutive years",
+    "options": [
+      {
+        "key": "A",
+        "text": "4"
+      },
+      {
+        "key": "B",
+        "text": "5"
+      },
+      {
+        "key": "C",
+        "text": "6"
+      },
+      {
+        "key": "D",
+        "text": "3"
+      }
+    ],
+    "answer": "B",
+    "answerText": "5"
+  },
+  {
+    "id": 147,
+    "question": "Section ___________ of Companies Act, 2013 contains the statutory provisions in relation to remuneration of auditors",
+    "options": [
+      {
+        "key": "A",
+        "text": "139"
+      },
+      {
+        "key": "B",
+        "text": "148"
+      },
+      {
+        "key": "C",
+        "text": "142"
+      },
+      {
+        "key": "D",
+        "text": "141"
+      }
+    ],
+    "answer": "C",
+    "answerText": "142"
+  },
+  {
+    "id": 148,
+    "question": "_________________refers to the process of conducting the audit of a single organisation by more than one auditor.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Joint audit"
+      },
+      {
+        "key": "B",
+        "text": "Cost audit"
+      },
+      {
+        "key": "C",
+        "text": "Internal audit"
+      },
+      {
+        "key": "D",
+        "text": "Continuous audit"
+      }
+    ],
+    "answer": "A",
+    "answerText": "Joint audit"
+  },
+  {
+    "id": 149,
+    "question": "The amendments that gave the local self-governance in India the constitutional protection are and _____________________.",
+    "options": [
+      {
+        "key": "A",
+        "text": "53 and 54"
+      },
+      {
+        "key": "B",
+        "text": "63 and 64"
+      },
+      {
+        "key": "C",
+        "text": "73 and 74"
+      },
+      {
+        "key": "D",
+        "text": "83 and 84"
+      }
+    ],
+    "answer": "C",
+    "answerText": "73 and 74"
+  },
+  {
+    "id": 150,
+    "question": "The major objective of audit of Municipalities and Panchayats are _________________________.",
+    "options": [
+      {
+        "key": "A",
+        "text": "To ensure on the fairness and correctness of contents in the Financial Statement"
+      },
+      {
+        "key": "B",
+        "text": "To report on adequacy of Internal control"
+      },
+      {
+        "key": "C",
+        "text": "To ensure value of money is fully received on amount spent."
+      },
+      {
+        "key": "D",
+        "text": "All of these"
+      }
+    ],
+    "answer": "D",
+    "answerText": "All of these"
+  },
+  {
+    "id": 151,
+    "question": "Which of the following records are not maintained by a cooperative - societies as accounting records?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Cash book"
+      },
+      {
+        "key": "B",
+        "text": "Memorandum of Association"
+      },
+      {
+        "key": "C",
+        "text": "Register of assets and investments"
+      },
+      {
+        "key": "D",
+        "text": "Register of sureties"
+      }
+    ],
+    "answer": "B",
+    "answerText": "Memorandum of Association"
+  },
+  {
+    "id": 152,
+    "question": "Which of the following is not falling under the broad category of Banks?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Commercial Banks"
+      },
+      {
+        "key": "B",
+        "text": "Regional Rural Banks"
+      },
+      {
+        "key": "C",
+        "text": "Co-operative Banks"
+      },
+      {
+        "key": "D",
+        "text": "None of these"
+      }
+    ],
+    "answer": "D",
+    "answerText": "None of these"
+  },
+  {
+    "id": 153,
+    "question": "The auditor of a nationalised bank is primarily required to comment on which the following aspects in its report to the Central Government?",
+    "options": [
+      {
+        "key": "A",
+        "text": "whether the financial statements present a true and fair view of the affairs of the bank and whether all necessary explanation and information has been made available to him"
+      },
+      {
+        "key": "B",
+        "text": "whether or not the monetary supports received from the offices and branches of the bank have been found adequate for the purpose of his audit"
+      },
+      {
+        "key": "C",
+        "text": "whether or not the transactions of the bank, which have come to his notice, have been within the powers of that bank"
+      },
+      {
+        "key": "D",
+        "text": "Both 1 and 3"
+      }
+    ],
+    "answer": "D",
+    "answerText": "Both 1 and 3"
+  },
+  {
+    "id": 154,
+    "question": "In relation to advances made by bank an auditor needs to review which of the followings?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Scrutinise the subsidiary, ledger, & control accounts"
+      },
+      {
+        "key": "B",
+        "text": "Scrutinise the overdue account and scheme for recovery of such amount."
+      },
+      {
+        "key": "C",
+        "text": "Ensure the proper documentation of account."
+      },
+      {
+        "key": "D",
+        "text": "All of these"
+      }
+    ],
+    "answer": "D",
+    "answerText": "All of these"
+  },
+  {
+    "id": 155,
+    "question": "Hospitality sector covers a wide range of organisations which can broadly be divided into _____categories",
+    "options": [
+      {
+        "key": "A",
+        "text": "4"
+      },
+      {
+        "key": "B",
+        "text": "3"
+      },
+      {
+        "key": "C",
+        "text": "2"
+      },
+      {
+        "key": "D",
+        "text": "1"
+      }
+    ],
+    "answer": "A",
+    "answerText": "4"
+  },
+  {
+    "id": 156,
+    "question": "Steps common for the category of Restaurants in relation to Hospitality Sector is/are ________________.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Vouch revenue out of commissions from various companies and tour partners."
+      },
+      {
+        "key": "B",
+        "text": "Verify the total revenue recognised based on the daily and monthly sales report."
+      },
+      {
+        "key": "C",
+        "text": "Check that the revenue has been realised in cash based on bank statements. Check whether arrears written off, if any, has been duly approved by the person responsible."
+      },
+      {
+        "key": "D",
+        "text": "Both 2 and 3"
+      }
+    ],
+    "answer": "D",
+    "answerText": "Both 2 and 3"
+  },
+  {
+    "id": 157,
+    "question": "Regarding which category of Hospitality Sector, the following steps are taken for auditing purposes? a) Vouch the collections from boarders based on their check-in and check- out information recorded in the register, counterfoils of bills and cash book. b) Verify the room rent receipts and daily occupancy reports. Ask for proper clarification for differential rent charged from any boarder. Be careful while verifying the adjustment of unrealised room rent, cancellation charges of booking accommodation at the time of closing of accounts. c) Vouch collections on account of special events such as conferences, wedding ceremony etc. separately based on counterfoil of receipts and cash book.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Amusement Park"
+      },
+      {
+        "key": "B",
+        "text": "Cinema Halls"
+      },
+      {
+        "key": "C",
+        "text": "Hotels and Guest Houses"
+      },
+      {
+        "key": "D",
+        "text": "Travel and Tourism"
+      }
+    ],
+    "answer": "C",
+    "answerText": "Hotels and Guest Houses"
+  },
+  {
+    "id": 158,
+    "question": "Steps of audit common for all organisations are _________________.",
+    "options": [
+      {
+        "key": "A",
+        "text": "Understand the ownership structure of the organisation"
+      },
+      {
+        "key": "B",
+        "text": "Evaluate the internal control system and determine the nature, timing and the extent of the audit procedures"
+      },
+      {
+        "key": "C",
+        "text": "Check that the organisation has a valid licence from an appropriate authority to run the business"
+      },
+      {
+        "key": "D",
+        "text": "All of these"
+      }
+    ],
+    "answer": "D",
+    "answerText": "All of these"
+  },
+  {
+    "id": 159,
+    "question": "An audit which is conducted considering the particular area of accounting which the owner thinks essential is known as –",
+    "options": [
+      {
+        "key": "A",
+        "text": "Complete Audit"
+      },
+      {
+        "key": "B",
+        "text": "Partial Audit"
+      },
+      {
+        "key": "C",
+        "text": "Balance Sheet Audit"
+      },
+      {
+        "key": "D",
+        "text": "Cost Audit"
+      }
+    ],
+    "answer": "B",
+    "answerText": "Partial Audit"
+  },
+  {
+    "id": 160,
+    "question": "A company auditor resigning from his post shall inform the same to the Registrar in:",
+    "options": [
+      {
+        "key": "A",
+        "text": "Form No. ADT - 1"
+      },
+      {
+        "key": "B",
+        "text": "Form No. ADT - 2"
+      },
+      {
+        "key": "C",
+        "text": "Form No. ADT - 3"
+      },
+      {
+        "key": "D",
+        "text": "Form No. ADT – 4"
+      }
+    ],
+    "answer": "C",
+    "answerText": "Form No. ADT - 3"
+  },
+  {
+    "id": 161,
+    "question": "For any default on the part of the company to deposit to the unpaid dividend account within the stipulated time, the company needs to pay interest @ ______ p.a.",
+    "options": [
+      {
+        "key": "A",
+        "text": "11%"
+      },
+      {
+        "key": "B",
+        "text": "16%"
+      },
+      {
+        "key": "C",
+        "text": "19%"
+      },
+      {
+        "key": "D",
+        "text": "12%"
+      }
+    ],
+    "answer": "D",
+    "answerText": "12%"
+  },
+  {
+    "id": 162,
+    "question": "According to SA 200, which of the following principles require the auditor to oversee and remain responsible for audit work delegated to assistants, other auditors, or experts?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Integrity, Objectivity & Independence"
+      },
+      {
+        "key": "B",
+        "text": "Skills and Competence"
+      },
+      {
+        "key": "C",
+        "text": "Work performed by Others"
+      },
+      {
+        "key": "D",
+        "text": "Confidentiality"
+      }
+    ],
+    "answer": "B",
+    "answerText": "Skills and Competence"
+  },
+  {
+    "id": 163,
+    "question": "Use of the work of another auditor is guided by",
+    "options": [
+      {
+        "key": "A",
+        "text": "SA 600"
+      },
+      {
+        "key": "B",
+        "text": "SA 550"
+      },
+      {
+        "key": "C",
+        "text": "SA 500"
+      },
+      {
+        "key": "D",
+        "text": "SA 450"
+      }
+    ],
+    "answer": "A",
+    "answerText": "SA 600"
+  },
+  {
+    "id": 164,
+    "question": "Which of the following is not an assertion with respect to Revenue and Expenditure?",
+    "options": [
+      {
+        "key": "A",
+        "text": "Existence"
+      },
+      {
+        "key": "B",
+        "text": "Cut-off"
+      },
+      {
+        "key": "C",
+        "text": "Completeness"
+      },
+      {
+        "key": "D",
+        "text": "Presentation and Disclosure"
+      }
+    ],
+    "answer": "A",
+    "answerText": "Existence"
+  }
+]</script>
+  <script>
+    const QUESTIONS = JSON.parse(document.getElementById('questions-data').textContent);
+    const byId = new Map(QUESTIONS.map(q => [q.id, q]));
+    const STORAGE_KEY = "cma_inter_audit_mistakes_v1";
+
+    const $ = (id) => document.getElementById(id);
+
+    const views = {
+      start: $("startView"),
+      quiz: $("quizView"),
+      result: $("resultView"),
+      review: $("reviewView")
+    };
+
+    let state = {
+      pool: [],
+      index: 0,
+      score: 0,
+      mistakesThisRun: 0,
+      answered: false,
+      selected: null,
+      lastMode: "range"
+    };
+
+    function show(viewName){
+      Object.values(views).forEach(v => v.classList.add("hide"));
+      views[viewName].classList.remove("hide");
+      window.scrollTo({top:0, behavior:"smooth"});
+      if(viewName === "review") renderReview();
+    }
+
+    function clamp(num, min, max){
+      return Math.max(min, Math.min(max, num));
+    }
+
+    function shuffle(arr){
+      const copy = arr.slice();
+      for(let i = copy.length - 1; i > 0; i--){
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getMistakes(){
+      try{
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      }catch(e){
+        return {};
+      }
+    }
+
+    function setMistakes(obj){
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+    }
+
+    function saveMistake(q, selectedKey){
+      const mistakes = getMistakes();
+      const old = mistakes[q.id] || {};
+      mistakes[q.id] = {
+        id: q.id,
+        selected: selectedKey,
+        correct: q.answer,
+        attempts: (old.attempts || 0) + 1,
+        savedAt: new Date().toISOString()
+      };
+      setMistakes(mistakes);
+    }
+
+    function clearMistakes(){
+      localStorage.removeItem(STORAGE_KEY);
+      renderReview();
+    }
+
+    function getSoundOn(){
+      return $("soundToggle").checked;
+    }
+
+    function playBeep(type){
+      if(!getSoundOn()) return;
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if(!AudioContext) return;
+      const ctx = new AudioContext();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.type = "sine";
+      osc.frequency.value = type === "correct" ? 880 : 220;
+
+      gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.18);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.2);
+      setTimeout(() => ctx.close(), 260);
+    }
+
+    function startQuizFromPool(pool, mode = "range"){
+      if(pool.length === 0){
+        alert("No questions found for this selection.");
+        return;
+      }
+      state = {
+        pool,
+        index: 0,
+        score: 0,
+        mistakesThisRun: 0,
+        answered: false,
+        selected: null,
+        lastMode: mode
+      };
+      show("quiz");
+      renderQuestion();
+    }
+
+    function startRangeQuiz(){
+      let from = parseInt($("fromQ").value, 10);
+      let to = parseInt($("toQ").value, 10);
+      from = Number.isFinite(from) ? clamp(from, 1, QUESTIONS.length) : 1;
+      to = Number.isFinite(to) ? clamp(to, 1, QUESTIONS.length) : QUESTIONS.length;
+      if(from > to) [from, to] = [to, from];
+
+      $("fromQ").value = from;
+      $("toQ").value = to;
+
+      let pool = QUESTIONS.filter(q => q.id >= from && q.id <= to);
+      if($("shuffleQ").checked) pool = shuffle(pool);
+      startQuizFromPool(pool, "range");
+    }
+
+    function startMistakeQuiz(){
+      const mistakes = getMistakes();
+      const ids = Object.keys(mistakes).map(Number).sort((a,b) => a-b);
+      if(ids.length === 0){
+        alert("No mistakes saved yet. First take a quiz and make some mistakes 😄");
+        return;
+      }
+      let pool = ids.map(id => byId.get(id)).filter(Boolean);
+      if($("shuffleQ").checked) pool = shuffle(pool);
+      startQuizFromPool(pool, "mistakes");
+    }
+
+    function currentQuestion(){
+      return state.pool[state.index];
+    }
+
+    function renderQuestion(){
+      const q = currentQuestion();
+      state.answered = false;
+      state.selected = null;
+
+      $("progressText").textContent = `Q ${state.index + 1} / ${state.pool.length}`;
+      $("scoreText").textContent = `Score: ${state.score}`;
+      $("wrongText").textContent = `Mistakes: ${state.mistakesThisRun}`;
+      $("progressBar").style.width = `${(state.index / state.pool.length) * 100}%`;
+      $("questionNo").textContent = `Question ${q.id}`;
+      $("questionText").textContent = q.question;
+
+      const optionsBox = $("optionsBox");
+      optionsBox.innerHTML = "";
+
+      q.options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.className = "option";
+        btn.dataset.key = opt.key;
+        btn.innerHTML = `
+          <span class="letter">${escapeHtml(opt.key)}</span>
+          <span>${escapeHtml(opt.text)}</span>
+        `;
+        btn.addEventListener("click", () => chooseAnswer(opt.key));
+        optionsBox.appendChild(btn);
+      });
+
+      $("feedbackBox").className = "feedback hide";
+      $("feedbackBox").textContent = "";
+      $("nextBtn").classList.add("hide");
+      $("finishBtn").classList.add("hide");
+    }
+
+    function chooseAnswer(key){
+      if(state.answered) return;
+      const q = currentQuestion();
+      state.answered = true;
+      state.selected = key;
+
+      const correct = key === q.answer;
+      if(correct){
+        state.score++;
+        playBeep("correct");
+      }else{
+        state.mistakesThisRun++;
+        playBeep("wrong");
+        saveMistake(q, key);
+      }
+
+      document.querySelectorAll(".option").forEach(btn => {
+        const btnKey = btn.dataset.key;
+        btn.classList.add("disabled");
+        if(btnKey === q.answer) btn.classList.add("correct");
+        if(btnKey === key && !correct) btn.classList.add("wrong");
+      });
+
+      $("scoreText").textContent = `Score: ${state.score}`;
+      $("wrongText").textContent = `Mistakes: ${state.mistakesThisRun}`;
+      $("progressBar").style.width = `${((state.index + 1) / state.pool.length) * 100}%`;
+
+      const fb = $("feedbackBox");
+      fb.classList.remove("hide", "good", "bad");
+      if(correct){
+        fb.classList.add("good");
+        fb.innerHTML = `✅ Correct! <b>${escapeHtml(q.answer)}</b> — ${escapeHtml(q.answerText || "")}`;
+      }else{
+        fb.classList.add("bad");
+        const chosenText = getOptionText(q, key);
+        fb.innerHTML = `❌ Mistake saved. Your answer: <b>${escapeHtml(key)}</b> — ${escapeHtml(chosenText)}<br>Correct answer: <b>${escapeHtml(q.answer)}</b> — ${escapeHtml(q.answerText || getOptionText(q, q.answer))}`;
+      }
+
+      if(state.index === state.pool.length - 1){
+        $("finishBtn").classList.remove("hide");
+      }else{
+        $("nextBtn").classList.remove("hide");
+      }
+    }
+
+    function getOptionText(q, key){
+      const opt = q.options.find(o => o.key === key);
+      return opt ? opt.text : "";
+    }
+
+    function nextQuestion(){
+      if(!state.answered){
+        alert("Choose one answer first.");
+        return;
+      }
+      if(state.index < state.pool.length - 1){
+        state.index++;
+        renderQuestion();
+      }else{
+        finishQuiz();
+      }
+    }
+
+    function finishQuiz(){
+      const total = state.pool.length;
+      const wrong = total - state.score;
+      const percent = total ? Math.round((state.score / total) * 100) : 0;
+      $("resultTitle").textContent = percent >= 80 ? "Strong revision! 🔥" : percent >= 60 ? "Good. Now review mistakes." : "Mistake review will make this strong.";
+      $("resultLine").textContent = `You completed ${total} questions.`;
+      $("finalScore").textContent = state.score;
+      $("finalWrong").textContent = wrong;
+      $("finalPercent").textContent = `${percent}%`;
+      show("result");
+    }
+
+    function renderReview(){
+      const mistakes = getMistakes();
+      const list = $("reviewList");
+      const ids = Object.keys(mistakes).map(Number).sort((a,b) => a-b);
+
+      $("reviewSubtitle").textContent = ids.length
+        ? `${ids.length} mistake(s) saved. Revise these first.`
+        : "No mistakes saved. Clean slate!";
+
+      list.innerHTML = "";
+      if(ids.length === 0){
+        list.innerHTML = `<div class="empty">No mistakes yet. Start a quiz, and wrong answers will appear here automatically.</div>`;
+        return;
+      }
+
+      ids.forEach(id => {
+        const q = byId.get(id);
+        const m = mistakes[id];
+        if(!q) return;
+
+        const card = document.createElement("div");
+        card.className = "review-card";
+
+        const miniOptions = q.options.map(opt => {
+          let cls = "mini-option";
+          if(opt.key === q.answer) cls += " correct";
+          if(opt.key === m.selected && m.selected !== q.answer) cls += " wrong";
+          return `<div class="${cls}"><b>${escapeHtml(opt.key)}.</b> ${escapeHtml(opt.text)}</div>`;
+        }).join("");
+
+        card.innerHTML = `
+          <div class="review-top">
+            <span>Question ${q.id}</span>
+            <span>Wrong attempts: ${m.attempts || 1}</span>
+          </div>
+          <div class="review-q">${escapeHtml(q.question)}</div>
+          <div class="mini-options">${miniOptions}</div>
+          <div class="feedback bad" style="margin-top:12px">
+            Your last answer: <b>${escapeHtml(m.selected)}</b> — ${escapeHtml(getOptionText(q, m.selected))}<br>
+            Correct answer: <b>${escapeHtml(q.answer)}</b> — ${escapeHtml(q.answerText || getOptionText(q, q.answer))}
+          </div>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    function escapeHtml(str){
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    $("startBtn").addEventListener("click", startRangeQuiz);
+    $("retryMistakesBtn").addEventListener("click", startMistakeQuiz);
+    $("openReviewBtn").addEventListener("click", () => show("review"));
+    $("clearMistakesBtn").addEventListener("click", () => {
+      if(confirm("Clear all saved mistakes?")) clearMistakes();
+    });
+
+    $("nextBtn").addEventListener("click", nextQuestion);
+    $("finishBtn").addEventListener("click", finishQuiz);
+    $("homeBtn").addEventListener("click", () => show("start"));
+    $("restartBtn").addEventListener("click", () => {
+      if(state.lastMode === "mistakes") startMistakeQuiz();
+      else startRangeQuiz();
+    });
+
+    $("resultRestartBtn").addEventListener("click", () => {
+      if(state.lastMode === "mistakes") startMistakeQuiz();
+      else startRangeQuiz();
+    });
+    $("resultReviewBtn").addEventListener("click", () => show("review"));
+    $("resultHomeBtn").addEventListener("click", () => show("start"));
+
+    $("reviewRetryBtn").addEventListener("click", startMistakeQuiz);
+    $("reviewClearBtn").addEventListener("click", () => {
+      if(confirm("Clear all saved mistakes?")) clearMistakes();
+    });
+    $("reviewHomeBtn").addEventListener("click", () => show("start"));
+
+    document.addEventListener("keydown", (e) => {
+      if(views.quiz.classList.contains("hide")) return;
+      const key = e.key.toUpperCase();
+      if(["A","B","C","D","E","F","G"].includes(key) && !state.answered){
+        const q = currentQuestion();
+        if(q.options.some(o => o.key === key)) chooseAnswer(key);
+      }
+      if(e.key === "Enter" && state.answered){
+        if(!$("nextBtn").classList.contains("hide")) nextQuestion();
+        else finishQuiz();
+      }
+    });
+  </script>
+</body>
+</html>
